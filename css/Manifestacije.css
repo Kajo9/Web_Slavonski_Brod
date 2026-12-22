@@ -714,6 +714,7 @@ nav.navbar {
 
 
 /* =========================================================
+<<<<<<< HEAD
    FOOTER
 ========================================================= */
 
@@ -729,7 +730,6 @@ nav.navbar {
 }
 
 .footer h5 {
-    margin-bottom: 18px;
 
     color: #FFD700;
 
@@ -1114,7 +1114,6 @@ nav.navbar {
    ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
-
     html {
         scroll-behavior: auto;
     }
