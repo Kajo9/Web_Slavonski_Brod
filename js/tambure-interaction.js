@@ -7,141 +7,94 @@
 
   var stage = exhibit.querySelector('[data-tambure-stage]');
   var dropZone = exhibit.querySelector('[data-drop-zone]');
+  var dropHint = exhibit.querySelector('[data-drop-hint]');
   var attachedInstrument = exhibit.querySelector('[data-attached-instrument]');
-  var playHint = exhibit.querySelector('[data-play-hint]');
+  var playStatus = exhibit.querySelector('[data-play-status]');
+  var playButton = exhibit.querySelector('[data-player-toggle]');
+  var playLabel = exhibit.querySelector('[data-player-label]');
   var muteButton = exhibit.querySelector('[data-mute]');
   var volumeSlider = exhibit.querySelector('[data-volume]');
   var instrumentOptions = Array.prototype.slice.call(exhibit.querySelectorAll('[data-instrument]'));
-  var audioContext = null;
-  var masterGain = null;
+  var audio = exhibit.querySelector('[data-instrument-audio]');
+  var activeOption = null;
+  var dragState = null;
   var muted = false;
   var volume = Number(volumeSlider.value) / 100;
-  var dragState = null;
-  var rotationState = null;
-  var rotation = 0;
-  var activeInstrumentId = null;
-  var ignoreInstrumentClickUntil = 0;
-  var lastNoteTime = 0;
-  var effectTimer = null;
-  var activeSamples = {};
 
-  // Replace each null with a short audio-file path when instrument recordings are available.
-  var instrumentAudio = {
-    tambura: { samples: [null, null, null, null, null, null, null, null], frequencies: [196, 220, 247, 262, 294, 330, 349, 392], waveform: 'triangle' },
-    celo: { samples: [null, null, null, null, null, null, null, null], frequencies: [130, 147, 165, 175, 196, 220, 247, 262], waveform: 'sine' },
-    bugarija: { samples: [null, null, null, null, null, null, null, null], frequencies: [220, 247, 262, 294, 330, 349, 392, 440], waveform: 'triangle' },
-    brac: { samples: [null, null, null, null, null, null, null, null], frequencies: [165, 185, 208, 220, 247, 277, 311, 330], waveform: 'sine' }
-  };
-
-  function createAudioContext() {
-    var AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
-
-    if (!AudioContextConstructor) {
-      return null;
-    }
-
-    if (!audioContext) {
-      audioContext = new AudioContextConstructor();
-      masterGain = audioContext.createGain();
-      masterGain.gain.value = muted ? 0 : volume;
-      masterGain.connect(audioContext.destination);
-    }
-
-    if (audioContext.state === 'suspended') {
-      audioContext.resume().catch(function () {});
-    }
-
-    return audioContext;
+  function setPlaybackState(isPlaying) {
+    var icon = playButton.querySelector('i');
+    playButton.setAttribute('aria-pressed', String(isPlaying));
+    playButton.setAttribute('aria-label', isPlaying ? 'Pauziraj snimku' : 'Pokreni snimku');
+    playLabel.textContent = isPlaying ? 'Pauziraj' : 'Pokreni snimku';
+    icon.className = isPlaying ? 'fa fa-pause' : 'fa fa-play';
+    attachedInstrument.setAttribute('aria-pressed', String(isPlaying));
+    stage.classList.toggle('is-playing', isPlaying);
   }
 
-  function showPlayingResponse() {
-    window.clearTimeout(effectTimer);
-    stage.classList.remove('is-playing');
-    void stage.offsetWidth;
-    stage.classList.add('is-playing');
-    effectTimer = window.setTimeout(function () {
-      stage.classList.remove('is-playing');
-    }, 950);
+  function stopPlayback() {
+    audio.pause();
+    audio.currentTime = 0;
+    audio.removeAttribute('src');
+    audio.load();
+    setPlaybackState(false);
   }
 
-  function playNote(instrumentId, noteIndex) {
-    var profile = instrumentAudio[instrumentId];
-    var samplePath;
-    var sample;
-    var context;
-    var oscillator;
-    var envelope;
-    var now;
+  function playSelectedInstrument() {
+    var recordingPath;
+    var playback;
 
-    if (!profile) {
+    if (!activeOption) {
+      playStatus.textContent = 'Najprije odaberite instrument.';
       return;
     }
 
-    showPlayingResponse();
+    recordingPath = activeOption.getAttribute('data-audio-src');
 
-    if (muted || Date.now() - lastNoteTime < 75) {
+    if (!recordingPath) {
+      setPlaybackState(false);
+      playStatus.textContent = 'Zvučna snimka za ' + activeOption.getAttribute('data-name') + ' nije dostupna.';
       return;
     }
 
-    lastNoteTime = Date.now();
-    noteIndex = ((noteIndex % profile.frequencies.length) + profile.frequencies.length) % profile.frequencies.length;
-    samplePath = profile.samples[noteIndex];
-
-    if (samplePath) {
-      if (activeSamples[instrumentId]) {
-        activeSamples[instrumentId].pause();
-      }
-
-      sample = new Audio(samplePath);
-      sample.volume = volume;
-      activeSamples[instrumentId] = sample;
-      sample.play().catch(function () {});
-      return;
+    if (audio.getAttribute('src') !== recordingPath) {
+      stopPlayback();
+      audio.src = recordingPath;
     }
 
-    context = createAudioContext();
+    audio.volume = volume;
+    audio.muted = muted;
+    playback = audio.play();
 
-    if (!context) {
-      return;
+    if (playback && typeof playback.catch === 'function') {
+      playback.catch(function (error) {
+        setPlaybackState(false);
+        playStatus.textContent = 'Reprodukcija nije uspjela: ' + error.message;
+      });
     }
-
-    oscillator = context.createOscillator();
-    envelope = context.createGain();
-    now = context.currentTime;
-    oscillator.type = profile.waveform;
-    oscillator.frequency.setValueAtTime(profile.frequencies[noteIndex], now);
-    envelope.gain.setValueAtTime(0.0001, now);
-    envelope.gain.exponentialRampToValueAtTime(0.16, now + 0.025);
-    envelope.gain.exponentialRampToValueAtTime(0.0001, now + 0.42);
-    oscillator.connect(envelope);
-    envelope.connect(masterGain);
-    oscillator.start(now);
-    oscillator.stop(now + 0.44);
   }
 
-  function attachInstrument(instrumentId) {
-    var option = exhibit.querySelector('[data-instrument="' + instrumentId + '"]');
-    var icon;
+  function selectInstrument(option) {
+    var instrumentId = option.getAttribute('data-instrument');
+    var instrumentName = option.getAttribute('data-name');
+    var illustration = option.querySelector('.instrument-icon').cloneNode(true);
 
-    if (!option) {
-      return;
+    if (activeOption !== option) {
+      stopPlayback();
     }
 
-    icon = option.querySelector('svg').cloneNode(true);
-    icon.classList.add('attached-instrument-art');
-    attachedInstrument.replaceChildren(icon);
+    activeOption = option;
+    attachedInstrument.replaceChildren(illustration);
     attachedInstrument.hidden = false;
     attachedInstrument.setAttribute('data-instrument', instrumentId);
-    attachedInstrument.setAttribute('aria-label', 'Zakrenite instrument: ' + option.textContent.trim());
-    activeInstrumentId = instrumentId;
-    rotation = 0;
-    attachedInstrument.style.setProperty('--instrument-angle', '0deg');
+    attachedInstrument.setAttribute('aria-label', 'Pokreni ili pauziraj ' + instrumentName);
+    dropHint.hidden = true;
     stage.classList.add('has-instrument');
-    playHint.textContent = 'Svirajte! Zakrenite instrument za različite tonove.';
 
-    instrumentOptions.forEach(function (button) {
-      button.setAttribute('aria-pressed', String(button === option));
+    instrumentOptions.forEach(function (instrumentOption) {
+      instrumentOption.setAttribute('aria-pressed', String(instrumentOption === option));
     });
+
+    playSelectedInstrument();
   }
 
   function pointInside(element, x, y) {
@@ -153,6 +106,7 @@
     if (!dragState.preview) {
       dragState.preview = dragState.option.cloneNode(true);
       dragState.preview.removeAttribute('data-instrument');
+      dragState.preview.removeAttribute('data-name');
       dragState.preview.removeAttribute('aria-pressed');
       dragState.preview.removeAttribute('type');
       dragState.preview.className = 'instrument-drag-preview';
@@ -164,6 +118,22 @@
     dragState.preview.style.top = event.clientY + 'px';
   }
 
+  function clearDragState() {
+    if (!dragState) {
+      return;
+    }
+
+    dragState.option.classList.remove('is-dragging');
+    dropZone.classList.remove('is-over');
+    stage.classList.remove('is-dragging');
+
+    if (dragState.preview) {
+      dragState.preview.remove();
+    }
+
+    dragState = null;
+  }
+
   exhibit.addEventListener('pointerdown', function (event) {
     var option = event.target.closest('[data-instrument]');
 
@@ -173,7 +143,6 @@
 
     dragState = {
       option: option,
-      instrumentId: option.getAttribute('data-instrument'),
       pointerId: event.pointerId,
       startX: event.clientX,
       startY: event.clientY,
@@ -183,162 +152,99 @@
   });
 
   window.addEventListener('pointermove', function (event) {
-    var currentAngle;
-    var delta;
-    var sector;
-
-    if (dragState && event.pointerId === dragState.pointerId) {
-      if (!dragState.isDragging && Math.hypot(event.clientX - dragState.startX, event.clientY - dragState.startY) > 7) {
-        dragState.isDragging = true;
-        dragState.option.classList.add('is-dragging');
-      }
-
-      if (dragState.isDragging) {
-        event.preventDefault();
-        updateDragPreview(event);
-        dropZone.classList.toggle('is-over', pointInside(dropZone, event.clientX, event.clientY));
-      }
+    if (!dragState || event.pointerId !== dragState.pointerId) {
+      return;
     }
 
-    if (rotationState && event.pointerId === rotationState.pointerId) {
+    if (!dragState.isDragging && Math.hypot(event.clientX - dragState.startX, event.clientY - dragState.startY) > 7) {
+      dragState.isDragging = true;
+      dragState.option.classList.add('is-dragging');
+      stage.classList.add('is-dragging');
+      playStatus.textContent = 'Povucite ' + dragState.option.getAttribute('data-name') + ' do tamburaša.';
+    }
+
+    if (dragState.isDragging) {
       event.preventDefault();
-      currentAngle = Math.atan2(event.clientY - rotationState.centerY, event.clientX - rotationState.centerX) * 180 / Math.PI;
-      delta = currentAngle - rotationState.lastAngle;
-
-      if (delta > 180) delta -= 360;
-      if (delta < -180) delta += 360;
-
-      if (Math.abs(delta) > 0.5) {
-        rotationState.didRotate = true;
-      }
-
-      rotation += delta;
-      rotationState.lastAngle = currentAngle;
-      attachedInstrument.style.setProperty('--instrument-angle', rotation + 'deg');
-      sector = Math.floor((((currentAngle + 180) % 360) + 360) % 360 / 45);
-
-      if (sector !== rotationState.lastSector) {
-        rotationState.lastSector = sector;
-        playNote(activeInstrumentId, sector);
-      }
+      updateDragPreview(event);
+      dropZone.classList.toggle('is-over', pointInside(dropZone, event.clientX, event.clientY));
     }
   }, { passive: false });
 
   window.addEventListener('pointerup', function (event) {
-    if (dragState && event.pointerId === dragState.pointerId) {
-      if (dragState.isDragging && pointInside(dropZone, event.clientX, event.clientY)) {
-        attachInstrument(dragState.instrumentId);
-      }
-
-      if (dragState.isDragging) {
-        dragState.option.dataset.ignoreClickUntil = String(Date.now() + 300);
-      }
-
-      dragState.option.classList.remove('is-dragging');
-      dropZone.classList.remove('is-over');
-
-      if (dragState.preview) {
-        dragState.preview.remove();
-      }
-
-      dragState = null;
+    if (!dragState || event.pointerId !== dragState.pointerId) {
+      return;
     }
 
-    if (rotationState && event.pointerId === rotationState.pointerId) {
-      if (rotationState.didRotate) {
-        ignoreInstrumentClickUntil = Date.now() + 180;
+    if (dragState.isDragging) {
+      if (pointInside(dropZone, event.clientX, event.clientY)) {
+        selectInstrument(dragState.option);
+      } else {
+        playStatus.textContent = 'Instrument nije ispušten na tamburaša.';
       }
 
-      rotationState = null;
+      dragState.option.dataset.ignoreClickUntil = String(Date.now() + 300);
     }
+
+    clearDragState();
   });
 
-  window.addEventListener('pointercancel', function () {
-    if (dragState) {
-      dragState.option.classList.remove('is-dragging');
-      dropZone.classList.remove('is-over');
-      if (dragState.preview) dragState.preview.remove();
-      dragState = null;
-    }
-    rotationState = null;
-  });
+  window.addEventListener('pointercancel', clearDragState);
 
   instrumentOptions.forEach(function (option) {
     option.addEventListener('click', function () {
       if (Date.now() < Number(option.dataset.ignoreClickUntil || 0)) {
         return;
       }
-      attachInstrument(option.getAttribute('data-instrument'));
+
+      selectInstrument(option);
     });
   });
 
-  attachedInstrument.addEventListener('pointerdown', function (event) {
-    var bounds;
-    var initialAngle;
-
-    if (attachedInstrument.hidden || (event.pointerType === 'mouse' && event.button !== 0)) {
-      return;
+  function togglePlayback() {
+    if (audio.paused) {
+      playSelectedInstrument();
+    } else {
+      audio.pause();
+      playStatus.textContent = 'Reprodukcija je pauzirana.';
     }
+  }
 
-    event.preventDefault();
-    bounds = attachedInstrument.getBoundingClientRect();
-    initialAngle = Math.atan2(event.clientY - (bounds.top + bounds.height / 2), event.clientX - (bounds.left + bounds.width / 2)) * 180 / Math.PI;
-    rotationState = {
-      pointerId: event.pointerId,
-      centerX: bounds.left + bounds.width / 2,
-      centerY: bounds.top + bounds.height / 2,
-      lastAngle: initialAngle,
-      lastSector: Math.floor((((initialAngle + 180) % 360) + 360) % 360 / 45),
-      didRotate: false
-    };
+  playButton.addEventListener('click', togglePlayback);
+  attachedInstrument.addEventListener('click', togglePlayback);
+
+  audio.addEventListener('play', function () {
+    setPlaybackState(true);
+    playStatus.textContent = 'Sada svira: ' + activeOption.getAttribute('data-name') + '.';
   });
 
-  attachedInstrument.addEventListener('click', function () {
-    var sector;
-
-    if (Date.now() < ignoreInstrumentClickUntil || !activeInstrumentId) {
-      return;
-    }
-
-    sector = Math.floor((((rotation % 360) + 360) % 360) / 45);
-    playNote(activeInstrumentId, sector);
+  audio.addEventListener('pause', function () {
+    setPlaybackState(false);
   });
 
-  attachedInstrument.addEventListener('keydown', function (event) {
-    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-      event.preventDefault();
-      rotation += event.key === 'ArrowRight' ? 20 : -20;
-      attachedInstrument.style.setProperty('--instrument-angle', rotation + 'deg');
-      playNote(activeInstrumentId, Math.floor((((rotation % 360) + 360) % 360) / 45));
-    }
+  audio.addEventListener('ended', function () {
+    setPlaybackState(false);
+    playStatus.textContent = 'Snimka je završila.';
+  });
+
+  audio.addEventListener('error', function () {
+    setPlaybackState(false);
+    playStatus.textContent = 'Snimku nije moguće učitati. Provjerite datoteku i njezin format.';
   });
 
   muteButton.addEventListener('click', function () {
     var icon = muteButton.querySelector('i');
     muted = !muted;
+    audio.muted = muted;
     muteButton.setAttribute('aria-pressed', String(muted));
     muteButton.setAttribute('aria-label', muted ? 'Uključi zvuk' : 'Isključi zvuk');
     muteButton.title = muted ? 'Uključi zvuk' : 'Isključi zvuk';
     icon.className = muted ? 'fa fa-volume-off' : 'fa fa-volume-up';
-
-    if (masterGain) {
-      masterGain.gain.setTargetAtTime(muted ? 0 : volume, audioContext.currentTime, 0.03);
-    }
-
-    Object.keys(activeSamples).forEach(function (instrumentId) {
-      activeSamples[instrumentId].volume = muted ? 0 : volume;
-    });
   });
 
   volumeSlider.addEventListener('input', function () {
     volume = Number(volumeSlider.value) / 100;
-
-    if (masterGain) {
-      masterGain.gain.setTargetAtTime(muted ? 0 : volume, audioContext.currentTime, 0.03);
-    }
-
-    Object.keys(activeSamples).forEach(function (instrumentId) {
-      activeSamples[instrumentId].volume = muted ? 0 : volume;
-    });
+    audio.volume = volume;
   });
+
+  audio.volume = volume;
 })();
