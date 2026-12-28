@@ -85,9 +85,9 @@
   </nav>
 
 
-  <main class="attraction-page" id="main-content">
+  <main class="attraction-page tambure-page" id="main-content">
   <section class="tambure-hero attraction-hero">
-    <img class="card-img" src="../slike/muzej_tambura_kartica.jpg" alt="Zbirka tamburaških instrumenata u Kući Tambure">
+    <img class="card-img" src="../slike/muzej_tambura_kartica.webp" alt="Zbirka tamburaških instrumenata u Kući Tambure" width="1600" height="620" decoding="async">
     <div class="card-img-overlay">
       <div class="jumbotron jumbotron-fluid">
         <div class="container">
@@ -108,138 +108,89 @@
     <section class="tambure-exhibit" aria-labelledby="tambure-exhibit-title" data-tambure-exhibit>
       <div class="tambure-panel">
         <header class="tambure-header">
-          <div class="tambure-intro">
-            <div class="tambure-heading">
-              <span class="tambure-dash" aria-hidden="true"></span>
-              <h2 id="tambure-exhibit-title">Isprobajte tambure</h2>
-            </div>
-            <p>Povucite instrument tamburašu ili ga odaberite dodirom ili tipkovnicom.</p>
-          </div>
+          <h2 id="tambure-exhibit-title">Zasvirajte s tamburašem</h2>
+          <p>Dodirnite instrument ili ga povucite na pozornicu i poslušajte kako zvuči.</p>
         </header>
 
         <div class="tambure-layout">
           <div class="tambure-stage" data-tambure-stage>
-            <svg class="tambure-waves" viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M0 245c120-38 170 36 290 0s170-38 290 0 170 36 290 0 90-26 130 0" />
-              <path d="M0 270c120-32 170 30 290 0s170-32 290 0 170 30 290 0 90-22 130 0" />
+            <svg class="tambure-scene" viewBox="0 0 480 500" role="img" aria-label="Tamburaš čeka instrument" data-tambure-scene>
+              <defs>
+                <linearGradient id="tambure-shirt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset="1" stop-color="#cfc8b8"></stop></linearGradient>
+                <linearGradient id="tambure-vest" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a2430"></stop><stop offset="0.5" stop-color="#17131c"></stop><stop offset="1" stop-color="#0d0b10"></stop></linearGradient>
+                <radialGradient id="tambure-skin" cx="0.4" cy="0.35" r="0.8"><stop offset="0" stop-color="#f3c7a4"></stop><stop offset="1" stop-color="#cf8f68"></stop></radialGradient>
+              </defs>
+              <ellipse cx="240" cy="472" rx="185" ry="20" fill="#000000" opacity="0.35"></ellipse>
+              <path d="M158 372 H322 M172 372 L162 470 M308 372 L318 470 M168 430 H312" stroke="#5a3317" stroke-width="11" stroke-linecap="round" fill="none"></path>
+              <path d="M195 330 C170 345 148 362 146 385 C146 405 158 420 162 452 L196 452 C198 420 196 405 200 392 C215 385 232 372 240 362 C248 372 265 385 280 392 C284 405 282 420 284 452 L318 452 C322 420 334 405 334 385 C332 362 310 345 285 330 Z" fill="#1c1a24"></path>
+              <path d="M196 392 C215 386 230 374 240 362 M284 392 C265 386 250 374 240 362" stroke="#3b3749" stroke-width="3" fill="none"></path>
+              <path d="M160 446 C178 442 192 444 198 450 C202 466 192 472 172 472 C150 472 142 466 144 462 C148 454 154 450 160 446 Z M320 446 C302 442 288 444 282 450 C278 466 288 472 308 472 C330 472 338 466 336 462 C332 454 326 450 320 446 Z" fill="#0e0c0c"></path>
+              <path d="M222 180 C205 188 188 192 180 205 C172 240 188 300 186 352 C215 366 265 366 294 352 C292 300 308 240 300 205 C292 192 275 188 258 180 Z" fill="url(#tambure-shirt)"></path>
+              <path d="M208 189 C192 196 186 205 186 215 C192 260 192 310 190 350 L230 356 C234 300 226 240 224 188 Z M272 189 C288 196 294 205 294 215 C288 260 288 310 290 350 L250 356 C246 300 254 240 256 188 Z" fill="url(#tambure-vest)"></path>
+              <path d="M222 192 C222 240 232 300 228 352 M258 192 C258 240 248 300 252 352" stroke="#c8202f" stroke-width="5" fill="none"></path>
+              <path d="M216 196 C216 240 224 300 221 350 M264 196 C264 240 256 300 259 350" stroke="#ffd500" stroke-width="3" stroke-dasharray="1 8" stroke-linecap="round" fill="none"></path>
+              <path d="M228 160 L227 184 Q240 196 253 184 L252 160 Z" fill="#c98a63"></path>
+              <path d="M221 180 L240 193 L230 204 Z M259 180 L240 193 L250 204 Z" fill="#ffffff"></path>
+              <g transform="rotate(-7 240 165)">
+                <ellipse cx="205" cy="130" rx="7" ry="10" fill="#d99a73"></ellipse><ellipse cx="275" cy="130" rx="7" ry="10" fill="#d99a73"></ellipse>
+                <path d="M207 108 C204 140 212 162 228 173 Q240 180 252 173 C268 162 276 140 273 108 C262 90 218 90 207 108 Z" fill="url(#tambure-skin)"></path>
+                <path d="M207 104 C204 118 206 128 209 136 C211 122 213 115 218 108 Z M273 104 C276 118 274 128 271 136 C269 122 267 115 262 108 Z" fill="#3b2418"></path>
+                <path d="M216 120 Q225 115 233 120 M247 120 Q255 115 264 120" stroke="#3b2418" stroke-width="3.5" stroke-linecap="round" fill="none"></path>
+                <path d="M219 130 Q225 125 231 130 M249 130 Q255 125 261 130" stroke="#3b2418" stroke-width="2.5" stroke-linecap="round" fill="none"></path>
+                <path d="M240 127 Q238 141 234 145 Q240 149 245 146" stroke="#a9694a" stroke-width="2" stroke-linecap="round" fill="none"></path>
+                <path d="M240 151 C233 147 224 149 217 158 C227 158 234 158 240 154 C246 158 253 158 263 158 C256 149 247 147 240 151 Z" fill="#3b2418"></path>
+                <path d="M231 162 Q240 169 249 162" stroke="#8d4434" stroke-width="2.5" stroke-linecap="round" fill="none"></path>
+                <path d="M210 105 C208 70 222 62 240 64 C258 62 272 70 270 105 C252 98 228 98 210 105 Z" fill="#17131c"></path>
+                <path d="M188 108 C200 96 280 96 292 108 C280 117 200 117 188 108 Z" fill="#221d2a"></path>
+                <path d="M210 98 C228 92 252 92 270 98" stroke="#c8202f" stroke-width="7" fill="none"></path>
+              </g>
+              <g data-tambure-instrument style="display:none">
+                <path data-tambure-body stroke="#ffd58a" stroke-width="3"></path>
+                <circle cx="14" cy="0" r="13" fill="#2b1408"></circle>
+                <rect x="50" y="-8" width="148" height="16" fill="#4a2610"></rect>
+                <path d="M196 -13 L232 -10 Q242 0 232 10 L196 13 Z" fill="#8a4a1c"></path>
+                <path d="M-48 -4 L218 -3 M-48 0 L218 0 M-48 4 L218 3" stroke="#fff3cf" stroke-width="1" fill="none"></path>
+                <rect x="-52" y="-12" width="7" height="24" rx="2" fill="#15120f"></rect>
+              </g>
+              <path data-tambure-right-arm d="" stroke="#d9d2c3" stroke-width="27" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path data-tambure-right-sleeve d="" stroke="url(#tambure-shirt)" stroke-width="22" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+              <g data-tambure-neck-hand>
+                <ellipse cx="0" cy="11" rx="14" ry="11" fill="url(#tambure-skin)"></ellipse>
+                <path d="M-9 8 L-11 -9 M-2 7 L-3 -11 M5 7 L5 -11 M11 9 L13 -7" stroke="#e3ab85" stroke-width="6" stroke-linecap="round" fill="none"></path>
+              </g>
+              <path d="M194 208 C172 222 152 260 148 288 C150 305 170 314 190 318" stroke="#d9d2c3" stroke-width="29" fill="none" stroke-linecap="round"></path>
+              <path d="M194 208 C172 222 152 260 148 288 C150 305 170 314 190 318" stroke="url(#tambure-shirt)" stroke-width="24" fill="none" stroke-linecap="round"></path>
+              <g data-tambure-strum>
+                <path d="M186 305 C200 303 214 312 214 322 C210 333 196 334 184 329 Z" fill="url(#tambure-skin)"></path>
+                <path d="M205 319 L218 329 M198 323 L208 335" stroke="#e3ab85" stroke-width="6" stroke-linecap="round" fill="none"></path>
+              </g>
+              <g data-tambure-notes style="display:none" fill="#ffd500" font-size="40" aria-hidden="true">
+                <text class="tambure-note" x="70" y="230">♪</text>
+                <text class="tambure-note" x="390" y="180" style="animation-delay: .6s">♫</text>
+                <text class="tambure-note" x="100" y="130" style="animation-delay: 1.2s">♫</text>
+              </g>
             </svg>
-
-            <div class="musician-illustration" aria-hidden="true">
-              <svg viewBox="0 0 420 380" role="presentation">
-                <path class="musician-seat" d="M135 340h150m-125 0-22 34m144-34 22 34m-178 0h212" />
-                <path class="musician-trousers" d="M145 260c28-18 101-18 130 0l-10 78-42 9-22-61-22 61-42-9Z" />
-                <path class="musician-shoes" d="M164 338c-20 8-27 21-27 30h62l8-20m48-10 10 30h62c0-10-12-24-34-30" />
-                <path class="musician-shirt" d="M154 127c13-23 32-35 56-35s43 12 56 35l23 95c-20 25-51 36-79 36s-59-11-79-36Z" />
-                <path class="musician-vest" d="m177 112 33 23 33-23 27 93-31 25-29-19-29 19-31-25Z" />
-                <path class="musician-vest-trim" d="m178 119 28 20m36-20-28 20m-43 63 31 25m60-25-31 25" />
-                <path class="musician-embroidery" d="M184 151h12l5 8-5 8h-12l-5-8Zm40 0h12l5 8-5 8h-12l-5-8Zm-37 34h12l5 8-5 8h-12l-5-8Zm34 0h12l5 8-5 8h-12l-5-8Z" />
-                <path class="musician-sash" d="M164 223c39 18 92 18 132 0l-4 17c-38 17-87 17-124 0Z" />
-                <path class="musician-sleeve" d="M159 139c-21 12-36 32-41 56l35 18 31-37m77-37c21 12 36 32 41 56l-35 18-31-37" />
-                <path class="musician-arm" d="M154 169c-15 17-20 31-8 43l34 4m86-47c15 17 20 31 8 43l-34 4" />
-                <path class="musician-hand" d="M181 204c-11 0-17 6-17 14 0 7 6 12 16 12h12v-26Zm58 0h-11v26h12c10 0 16-5 16-12 0-8-6-14-17-14Z" />
-                <path class="musician-neck" d="M195 81h30v32h-30z" />
-                <path class="musician-face" d="M178 49c0-27 13-43 32-43s32 16 32 43v28c0 25-14 40-32 40s-32-15-32-40Z" />
-                <path class="musician-hair" d="M177 66c11 5 19 1 25-9l8-12c9 13 19 19 34 18v12c-3 27-16 42-34 42s-31-15-34-42Zm-3-17c0-31 16-47 38-47 25 0 40 17 42 46-17 1-30-5-41-19-9 14-21 20-39 20Z" />
-                <path class="musician-hat" d="M166 45c15-10 72-10 106 0 5 2 5 8 0 10-31 11-90 10-108-1-4-2-3-7 2-9Zm17-8 8-21c19-9 42-9 59 1l9 20" />
-                <path class="musician-hat-trim" d="M168 51c29 8 73 8 102 0M190 27h54" />
-                <path class="musician-moustache" d="M193 82c7-5 13-5 17 0 4-5 10-5 17 0-3 8-10 11-17 6-7 5-14 2-17-6Z" />
-                <path class="musician-face-detail" d="M188 68h8m36 0h8m-31 29 8 2" />
-              </svg>
-            </div>
-
-            <div class="tambure-notes" aria-hidden="true">
-              <span class="music-note music-note--one">♪</span>
-              <span class="music-note music-note--two">♫</span>
-              <span class="music-note music-note--three">♪</span>
-            </div>
-
-            <div class="instrument-holder" data-drop-zone role="region" aria-label="Područje za ispuštanje instrumenta">
-              <span class="holder-ring" aria-hidden="true"></span>
-              <span class="drop-hint" data-drop-hint>Ispustite instrument ovdje</span>
-              <button class="attached-instrument" type="button" data-attached-instrument hidden aria-label="Pokreni ili pauziraj odabrani instrument"></button>
-            </div>
-
-            <p class="tambure-play-hint" data-play-status aria-live="polite">Odaberite instrument ili ga povucite na tamburaša.</p>
           </div>
 
           <div class="tambure-controls">
-            <div class="instrument-picker" role="group" aria-label="Odaberite instrument">
-              <button class="instrument-option" type="button" data-instrument="tambura" data-name="Tambura" aria-pressed="false">
-                <svg class="instrument-icon" viewBox="0 0 80 160" aria-hidden="true" focusable="false">
-                  <path class="instrument-headstock" d="M34 5h12l4 17-6 7h-8l-6-7Z" />
-                  <path class="instrument-neck" d="M35 26h10v70H35z" />
-                  <path class="instrument-body" d="M40 83c-12 0-18 8-15 17 2 6 5 10 2 16-5 10 0 23 13 31 13-8 18-21 13-31-3-6 0-10 2-16 3-9-3-17-15-17Z" />
-                  <path class="instrument-strings" d="M36 13v128m2-114v114m2-114v114m2-114v114m2-114v114" />
-                  <path class="instrument-frets" d="M35 37h10m-10 8h10m-10 8h10m-10 8h10m-10 8h10m-10 8h10" />
-                  <path class="instrument-bridge" d="M34 119h12m-10 3h8" />
-                  <circle class="instrument-soundhole" cx="40" cy="107" r="4" />
-                  <circle class="instrument-rosette" cx="40" cy="107" r="7" />
-                </svg>
-                <span>Tambura</span>
-              </button>
-              <button class="instrument-option" type="button" data-instrument="celo" data-name="Čelo" aria-pressed="false">
-                <svg class="instrument-icon instrument-icon--celo" viewBox="0 0 80 160" aria-hidden="true" focusable="false">
-                  <path class="instrument-headstock" d="M33 4h14l4 18-6 8h-10l-6-8Z" />
-                  <path class="instrument-neck" d="M34 26h12v67H34z" />
-                  <path class="instrument-body" d="M40 77c-18 0-25 10-21 21 3 8 8 12 4 20-8 15 0 32 17 40 17-8 25-25 17-40-4-8 1-12 4-20 4-11-3-21-21-21Z" />
-                  <path class="instrument-strings" d="M35 12v138m2-122v122m2-122v122m2-122v122m2-122v122m2-122v122" />
-                  <path class="instrument-frets" d="M34 37h12m-12 8h12m-12 8h12m-12 8h12m-12 8h12" />
-                  <path class="instrument-bridge" d="M31 122h18m-15 3h12" />
-                  <circle class="instrument-soundhole" cx="40" cy="109" r="5" />
-                  <circle class="instrument-rosette" cx="40" cy="109" r="8" />
-                </svg>
-                <span>Čelo</span>
-              </button>
-              <button class="instrument-option" type="button" data-instrument="bugarija" data-name="Bugarija" aria-pressed="false">
-                <svg class="instrument-icon instrument-icon--bugarija" viewBox="0 0 80 160" aria-hidden="true" focusable="false">
-                  <path class="instrument-headstock" d="M34 5h12l4 17-6 7h-8l-6-7Z" />
-                  <path class="instrument-neck" d="M35 26h10v66H35z" />
-                  <path class="instrument-body" d="M40 74c-15 0-22 8-19 18 2 7 8 11 8 17-13 13-7 31 11 42 18-11 24-29 11-42 0-6 6-10 8-17 3-10-4-18-19-18Z" />
-                  <path class="instrument-strings" d="M36 12v128m2-114v114m2-114v114m2-114v114m2-114v114" />
-                  <path class="instrument-frets" d="M35 37h10m-10 8h10m-10 8h10m-10 8h10m-10 8h10" />
-                  <path class="instrument-bridge" d="M33 119h14m-11 3h8" />
-                  <circle class="instrument-soundhole" cx="40" cy="105" r="5" />
-                  <circle class="instrument-rosette" cx="40" cy="105" r="8" />
-                </svg>
-                <span>Bugarija</span>
-              </button>
-              <button class="instrument-option" type="button" data-instrument="brac" data-name="Brač" aria-pressed="false">
-                <svg class="instrument-icon instrument-icon--brac" viewBox="0 0 80 160" aria-hidden="true" focusable="false">
-                  <path class="instrument-headstock" d="M34 5h12l4 17-6 7h-8l-6-7Z" />
-                  <path class="instrument-neck" d="M35 26h10v69H35z" />
-                  <path class="instrument-body" d="M40 80c-14-1-21 8-17 18 3 7 7 11 3 18-6 12 1 27 14 36 13-9 20-24 14-36-4-7 0-11 3-18 4-10-3-19-17-18Z" />
-                  <path class="instrument-strings" d="M36 12v130m2-116v116m2-116v116m2-116v116m2-116v116" />
-                  <path class="instrument-frets" d="M35 37h10m-10 8h10m-10 8h10m-10 8h10m-10 8h10" />
-                  <path class="instrument-bridge" d="M33 121h14m-11 3h8" />
-                  <circle class="instrument-soundhole" cx="40" cy="108" r="4" />
-                  <circle class="instrument-rosette" cx="40" cy="108" r="7" />
-                </svg>
-                <span>Brač</span>
-              </button>
+            <div class="tambure-instrument-cards" role="group" aria-label="Odaberite instrument" data-tambure-cards></div>
+            <div class="tambure-info">
+              <h3 data-tambure-title aria-live="polite">Odaberite instrument</h3>
+              <p data-tambure-text>Tamburaš je spreman. Dajte mu jednu od četiri tambure.</p>
+              <button class="tambure-play" type="button" data-tambure-play aria-label="Poslušaj">▶ Poslušaj</button>
+              <label class="tambure-volume">
+                Glasnoća
+                <input type="range" min="0" max="100" value="70" data-tambure-volume aria-label="Glasnoća zvuka">
+              </label>
+              <p class="tambure-trial-note" data-tambure-trial-note hidden>Probni, računalno stvoren zvuk. Ovdje idu snimke pravih tambura.</p>
             </div>
-
-            <div class="tambure-audio-control" aria-label="Kontrola zvuka">
-              <button class="tambure-play" type="button" data-player-toggle aria-label="Pokreni snimku" aria-pressed="false">
-                <i class="fa fa-play" aria-hidden="true"></i>
-                <span data-player-label>Pokreni snimku</span>
-              </button>
-              <button class="tambure-mute" type="button" data-mute aria-label="Isključi zvuk" aria-pressed="false" title="Isključi zvuk">
-                <i class="fa fa-volume-up" aria-hidden="true"></i>
-              </button>
-              <input type="range" data-volume min="0" max="100" value="55" aria-label="Glasnoća zvuka">
-            </div>
-            <audio data-instrument-audio preload="none"></audio>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="content-section attraction-section attraction-section--empty">
+    <section class="content-section attraction-section tambure-gallery-section attraction-section--empty">
       <h2>Galerija slika</h2>
-    </section>
-
-    <section class="content-section attraction-section attraction-section--empty">
-      <h2>Video</h2>
     </section>
   </main>
 
@@ -285,7 +236,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <p>&copy; 2024 Grad Slavonski Brod. Sva prava pridržana.</p>
+      <p>&copy; <span data-current-year>2026</span> Grad Slavonski Brod. Sva prava pridržana.</p>
     </div>
   </footer>
 

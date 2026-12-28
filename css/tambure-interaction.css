@@ -1,685 +1,452 @@
 .tambure-exhibit {
-  --tambure-blue: #000091;
-  --tambure-blue-deep: #071747;
-  --tambure-yellow: #FFD700;
-  --tambure-white: #f7faff;
-  --tambure-wood: #a96032;
-  padding: 28px 24px 38px;
+  --tambure-blue: #000a8c;
+  --tambure-yellow: #ffd500;
+  --tambure-deep-blue: #050b5c;
+  padding: 48px;
+  border-radius: 24px;
+  color: #ffffff;
+  background: var(--tambure-blue);
   font-family: 'Quicksand', sans-serif;
+  box-sizing: border-box;
 }
+
+.attraction-page.tambure-page {
+  min-height: 0;
+}
+
+.attraction-page.tambure-page > .attraction-hero,
+.attraction-page.tambure-page > .attraction-section,
+.attraction-page.tambure-page > .tambure-exhibit {
+  margin-bottom: 64px;
+}
+
+.attraction-page.tambure-page > :last-child {
+  margin-bottom: 0;
+}
+
+body .attraction-page.tambure-page > .tambure-exhibit {
+  width: calc(100% - 48px);
+  max-width: 1160px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 48px;
+  border-radius: 24px;
+}
+
+.attraction-page.tambure-page .tambure-hero {
+  height: 620px;
+}
+
+.attraction-page.tambure-page .tambure-hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 58%;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 55, 0.82));
+  pointer-events: none;
+}
+
+.attraction-page.tambure-page .tambure-hero .card-img-overlay {
+  inset: auto 0 0;
+  z-index: 2;
+  align-items: flex-end;
+  padding: 20px 0;
+}
+
+.attraction-page.tambure-page .tambure-hero .jumbotron {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+}
+
+.attraction-page.tambure-page .tambure-hero .jumbotron .container {
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding-right: 24px;
+  padding-left: 24px;
+}
+
 
 .tambure-exhibit,
 .tambure-exhibit * {
   box-sizing: border-box;
 }
 
-.tambure-panel {
+.tambure-exhibit .tambure-panel {
   width: 100%;
-  max-width: 1320px;
+  max-width: 1160px;
   margin: 0 auto;
-  padding: 28px 30px 30px;
-  color: var(--tambure-white);
-  background: var(--tambure-blue);
-  border: 1px solid rgba(151, 190, 238, 0.34);
-  border-radius: 14px;
-}
-
-.tambure-header {
-  margin-bottom: 22px;
-}
-
-.tambure-heading {
   display: flex;
-  align-items: center;
-  gap: 14px;
+  flex-direction: column;
+  gap: 28px;
 }
 
-.tambure-dash {
-  flex: 0 0 28px;
-  height: 3px;
-  background: var(--tambure-yellow);
+.tambure-exhibit .tambure-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
-.tambure-heading h2 {
+.tambure-exhibit .tambure-header h2 {
   margin: 0;
-  color: var(--tambure-white);
+  color: #ffffff;
   font-family: 'Montserrat', sans-serif;
-  font-size: 25px;
-  font-weight: 700;
-  line-height: 1.25;
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1.15;
 }
 
-.tambure-intro > p {
-  max-width: 620px;
-  margin: 10px 0 0 42px;
-  color: rgba(247, 250, 255, 0.86);
-  font-size: 15px;
-  line-height: 1.55;
+.tambure-exhibit .tambure-header p {
+  margin: 0;
+  color: #dfe3ff;
+  font-size: 18px;
+  line-height: 1.5;
 }
 
-.tambure-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(340px, 0.95fr);
-  align-items: start;
+.tambure-exhibit .tambure-layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
   gap: 24px;
 }
 
-.tambure-stage {
+.tambure-exhibit .tambure-stage {
   position: relative;
-  height: 390px;
+  min-width: 0;
+  flex: 3 1 420px;
+  min-height: 500px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
   overflow: hidden;
-  background:
-    linear-gradient(135deg, rgba(28, 69, 158, 0.25), transparent 56%),
-    rgba(0, 12, 65, 0.34);
-  border: 1px solid rgba(131, 181, 229, 0.25);
-  border-radius: 10px;
+  padding: 16px;
+  background: radial-gradient(ellipse at 50% 35%, #2f46d8 0%, #101c9e 45%, #050b5c 100%);
+  border-radius: 24px;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
 }
 
-.tambure-waves {
-  position: absolute;
-  inset: 0;
+.tambure-exhibit .tambure-stage.is-drop-over {
+  box-shadow: inset 0 0 0 4px var(--tambure-yellow);
+}
+
+.tambure-exhibit .tambure-scene {
   width: 100%;
-  height: 100%;
-  fill: none;
-  stroke: rgba(131, 181, 229, 0.19);
-  stroke-width: 1.2;
-  pointer-events: none;
-}
-
-.musician-illustration {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  width: 350px;
-  height: 340px;
-  transform: translateX(-50%);
-  pointer-events: none;
-}
-
-.musician-illustration svg {
+  max-width: 540px;
+  height: auto;
   display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
+  pointer-events: none;
 }
 
-.musician-seat {
-  fill: none;
-  stroke: #82683d;
-  stroke-linecap: round;
-  stroke-width: 5;
+.tambure-exhibit .tambure-controls {
+  min-width: 0;
+  flex: 2 1 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
-.musician-trousers {
-  fill: #102b67;
-  stroke: #7395c4;
-  stroke-width: 1.5;
-}
-
-.musician-shoes {
-  fill: #10182a;
-  stroke: #8798b2;
-  stroke-linejoin: round;
-  stroke-width: 1.5;
-}
-
-.musician-shirt,
-.musician-sleeve {
-  fill: #f3ead7;
-  stroke: #cbbd9e;
-  stroke-width: 1.5;
-}
-
-.musician-vest {
-  fill: #173c79;
-  stroke: #d3a941;
-  stroke-width: 2;
-  stroke-linejoin: round;
-}
-
-.musician-vest-trim {
-  fill: none;
-  stroke: #f2d274;
-  stroke-width: 2;
-  stroke-linecap: round;
-}
-
-.musician-embroidery {
-  fill: none;
-  stroke: #f2d274;
-  stroke-width: 1.6;
-  stroke-linejoin: round;
-}
-
-.musician-sash {
-  fill: #8e2c32;
-  stroke: #e3b75b;
-  stroke-width: 1.4;
-}
-
-.musician-arm {
-  fill: none;
-  stroke: #f3ead7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 15;
-}
-
-.musician-hand,
-.musician-face {
-  fill: #d9ac82;
-  stroke: #865f4a;
-  stroke-width: 1.4;
-}
-
-.musician-neck {
-  fill: #d9ac82;
-  stroke: #865f4a;
-  stroke-width: 1.2;
-}
-
-.musician-hair,
-.musician-hat {
-  fill: #17243b;
-}
-
-.musician-hat {
-  stroke: #b08a42;
-  stroke-width: 2;
-  stroke-linejoin: round;
-}
-
-.musician-hat-trim {
-  fill: none;
-  stroke: #f2d274;
-  stroke-width: 2;
-  stroke-linecap: round;
-}
-
-.musician-moustache {
-  fill: #293044;
-}
-
-.musician-face-detail {
-  fill: none;
-  stroke: #40332d;
-  stroke-linecap: round;
-  stroke-width: 1.7;
-}
-
-.instrument-picker {
+.tambure-exhibit .tambure-instrument-cards {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
 
-.instrument-option {
+.tambure-exhibit .tambure-instrument-card {
+  min-height: 126px;
   display: flex;
-  min-width: 0;
-  min-height: 116px;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  padding: 9px 8px;
-  color: rgba(247, 250, 255, 0.95);
-  font: 600 13px/1.2 'Quicksand', sans-serif;
-  background: rgba(0, 12, 65, 0.36);
-  border: 1px solid rgba(131, 181, 229, 0.32);
-  border-radius: 9px;
-  cursor: grab;
-  touch-action: none;
-  user-select: none;
-  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
-}
-
-.instrument-option:hover,
-.instrument-option:focus-visible,
-.instrument-option[aria-pressed="true"] {
-  background: rgba(28, 69, 158, 0.62);
-  border-color: rgba(255, 215, 0, 0.9);
-  outline: none;
-}
-
-.instrument-option:hover,
-.instrument-option:focus-visible {
-  transform: translateY(-2px);
-}
-
-.instrument-option:active,
-.instrument-option.is-dragging {
-  cursor: grabbing;
-}
-
-.instrument-icon {
-  width: 45px;
-  height: 82px;
-  overflow: visible;
-  color: #e7d4a9;
-}
-
-.instrument-body {
-  fill: var(--tambure-wood);
-  stroke: #e6bf83;
-  stroke-width: 1.6;
-  stroke-linejoin: round;
-}
-
-.instrument-neck,
-.instrument-headstock {
-  fill: #57391f;
-  stroke: #c99a5c;
-  stroke-width: 1.3;
-  stroke-linejoin: round;
-}
-
-.instrument-strings {
-  fill: none;
-  stroke: #fff0c8;
-  stroke-width: 0.65;
-}
-
-.instrument-frets {
-  fill: none;
-  stroke: #d9bd8f;
-  stroke-width: 0.9;
-}
-
-.instrument-bridge {
-  fill: none;
-  stroke: #36251a;
-  stroke-width: 2;
-  stroke-linecap: round;
-}
-
-.instrument-soundhole {
-  fill: #372319;
-  stroke: #d9b677;
-  stroke-width: 1;
-}
-
-.instrument-rosette {
-  fill: none;
-  stroke: #edcf91;
-  stroke-width: 0.8;
-  stroke-dasharray: 1.5 2;
-}
-
-.instrument-option[data-instrument="celo"] .instrument-body,
-.attached-instrument[data-instrument="celo"] .instrument-body {
-  fill: #9c5730;
-}
-
-.instrument-option[data-instrument="bugarija"] .instrument-body,
-.attached-instrument[data-instrument="bugarija"] .instrument-body {
-  fill: #7e4529;
-}
-
-.instrument-option[data-instrument="brac"] .instrument-body,
-.attached-instrument[data-instrument="brac"] .instrument-body {
-  fill: #b36a3c;
-}
-
-.instrument-holder {
-  position: absolute;
-  z-index: 3;
-  top: 54%;
-  left: 51%;
-  display: grid;
-  width: 190px;
-  height: 230px;
-  place-items: center;
-  border-radius: 45%;
-  transform: translate(-50%, -50%);
-}
-
-.holder-ring {
-  position: absolute;
-  inset: 9px;
-  border: 1px dashed rgba(255, 215, 0, 0.56);
-  border-radius: 48%;
-  transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
-}
-
-.drop-hint {
-  position: relative;
-  z-index: 1;
-  max-width: 138px;
-  padding: 6px 9px;
-  color: rgba(255, 255, 255, 0.86);
-  text-align: center;
-  font-size: 11px;
-  line-height: 1.35;
-  background: rgba(0, 12, 65, 0.74);
-  border: 1px solid rgba(255, 215, 0, 0.34);
-  border-radius: 4px;
-  pointer-events: none;
-}
-
-.instrument-holder.is-over .holder-ring,
-.tambure-stage.has-instrument .holder-ring {
-  background: rgba(255, 215, 0, 0.08);
-  border-color: var(--tambure-yellow);
-  box-shadow: 0 0 0 5px rgba(255, 215, 0, 0.08);
-}
-
-.instrument-holder.is-over .drop-hint,
-.tambure-stage.has-instrument .drop-hint {
-  opacity: 0;
-}
-
-.attached-instrument[hidden] {
-  display: none !important;
-}
-
-.attached-instrument {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  width: 132px;
-  height: 210px;
-  place-items: center;
-  padding: 4px;
-  background: transparent;
-  border: 0;
-  cursor: pointer;
-  touch-action: manipulation;
-  transform: rotate(27deg);
-  transition: filter 150ms ease, transform 180ms ease;
-}
-
-.attached-instrument:hover,
-.attached-instrument:focus-visible {
-  filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.5));
-  outline: 2px solid rgba(255, 215, 0, 0.76);
-  outline-offset: 4px;
-}
-
-.attached-instrument svg {
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.tambure-notes {
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  color: var(--tambure-yellow);
-  pointer-events: none;
-}
-
-.music-note {
-  position: absolute;
-  opacity: 0;
-  transform: translateY(8px) scale(0.9);
-}
-
-.music-note--one {
-  top: 32%;
-  left: calc(50% - 150px);
-  font-size: 22px;
-}
-
-.music-note--two {
-  top: 22%;
-  left: calc(50% + 133px);
-  font-size: 25px;
-}
-
-.music-note--three {
-  top: 48%;
-  left: calc(50% + 150px);
-  font-size: 19px;
-}
-
-.tambure-stage.is-playing .music-note {
-  animation: tambure-note-rise 850ms ease-out both;
-}
-
-.tambure-stage.is-playing .music-note--two {
-  animation-delay: 80ms;
-}
-
-.tambure-stage.is-playing .music-note--three {
-  animation-delay: 150ms;
-}
-
-.tambure-stage.is-playing .attached-instrument {
-  animation: tambure-strum 420ms ease-in-out infinite alternate;
-}
-
-@keyframes tambure-note-rise {
-  15% {
-    opacity: 0.9;
-  }
-
-  100% {
-    opacity: 0;
-    transform: translateY(-22px) scale(1.05);
-  }
-}
-
-@keyframes tambure-strum {
-  from {
-    transform: rotate(25deg) translateY(0);
-  }
-
-  to {
-    transform: rotate(29deg) translateY(-2px);
-  }
-}
-
-.tambure-play-hint {
-  position: absolute;
-  z-index: 5;
-  top: 12px;
-  left: 16px;
-  max-width: calc(100% - 32px);
-  margin: 0;
-  color: rgba(247, 250, 255, 0.84);
-  font-size: 12px;
-  line-height: 1.4;
-}
-
-.tambure-controls {
-  min-width: 0;
-}
-
-.tambure-controls > audio {
-  display: none;
-}
-
-.tambure-audio-control {
-  display: flex;
-  min-height: 44px;
-  align-items: center;
-  gap: 10px;
-  margin-top: 16px;
-  padding: 5px 10px;
-  background: rgba(0, 12, 65, 0.48);
-  border: 1px solid rgba(131, 181, 229, 0.36);
-  border-radius: 8px;
-}
-
-.tambure-play,
-.tambure-mute {
-  display: inline-flex;
-  min-height: 32px;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  padding: 5px 9px;
-  color: var(--tambure-white);
-  background: transparent;
-  border: 0;
-  border-radius: 5px;
-  cursor: pointer;
-}
-
-.tambure-play {
-  color: var(--tambure-blue-deep);
-  font: 700 13px/1.2 'Quicksand', sans-serif;
-  background: var(--tambure-yellow);
-}
-
-.tambure-play:hover {
-  background: #ffe45c;
-}
-
-.tambure-mute {
-  width: 32px;
-  padding: 0;
-  font-size: 16px;
-}
-
-.tambure-mute:hover {
-  color: var(--tambure-yellow);
-}
-
-.tambure-audio-control input[type="range"] {
-  width: 100%;
-  min-width: 60px;
-  height: 4px;
-  margin: 0;
-  accent-color: var(--tambure-yellow);
-  cursor: pointer;
-}
-
-.tambure-exhibit :focus-visible {
-  outline-color: var(--tambure-yellow);
-}
-
-.instrument-drag-preview {
-  position: fixed;
-  z-index: 10000;
-  display: flex;
-  width: 112px;
-  min-height: 100px;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 4px;
-  padding: 6px;
-  color: var(--tambure-white);
-  font: 600 12px/1.2 'Quicksand', sans-serif;
+  padding: 14px 10px;
+  color: #ffffff;
+  background: #101c9e;
+  border: 3px solid #5565d8;
+  border-radius: 18px;
+  font-family: 'Quicksand', sans-serif;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 150ms ease;
+}
+
+.tambure-exhibit .tambure-instrument-card:hover,
+.tambure-exhibit .tambure-instrument-card:focus-visible,
+.tambure-exhibit .tambure-instrument-card[aria-pressed="true"] {
+  color: #070d52;
+  background: var(--tambure-yellow);
+  border-color: var(--tambure-yellow);
+  outline: none;
+}
+
+.tambure-exhibit .tambure-instrument-card:hover,
+.tambure-exhibit .tambure-instrument-card:focus-visible {
+  transform: translateY(-2px);
+}
+
+.tambure-exhibit .tambure-instrument-card:active {
+  cursor: grabbing;
+}
+
+.tambure-exhibit .tambure-instrument-card svg {
+  width: 100%;
+  height: 64px;
+  display: block;
+}
+
+.tambure-exhibit .tambure-instrument-card-name {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.tambure-exhibit .tambure-instrument-card-role {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.tambure-exhibit .tambure-info {
+  min-height: 238px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px;
+  color: #070d52;
+  background: #ffffff;
+  border-radius: 20px;
+}
+
+.tambure-exhibit .tambure-info h3 {
+  margin: 0;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.tambure-exhibit .tambure-info > p:not(.tambure-trial-note) {
+  min-height: 52px;
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.tambure-exhibit .tambure-play {
+  min-height: 56px;
+  border: 0;
+  border-radius: 999px;
+  color: #070d52;
+  background: var(--tambure-yellow);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tambure-exhibit .tambure-play:hover {
+  background: #ffe55c;
+}
+
+.tambure-exhibit .tambure-volume {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+}
+
+.tambure-exhibit .tambure-volume input {
+  min-width: 60px;
+  flex: 1;
+  accent-color: #000a8c;
+}
+
+.tambure-exhibit .tambure-trial-note {
+  margin: 0;
+  color: #4a4f7a;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.tambure-exhibit .tambure-trial-note[hidden] {
+  display: none;
+}
+
+.tambure-exhibit .tambure-instrument-card:focus-visible,
+.tambure-exhibit .tambure-play:focus-visible,
+.tambure-exhibit .tambure-volume input:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.tambure-exhibit .tambure-instrument-drag-preview {
+  position: fixed;
+  z-index: 10000;
+  width: 112px;
+  min-height: 96px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 8px;
+  color: #070d52;
+  background: var(--tambure-yellow);
+  border: 3px solid #ffffff;
+  border-radius: 18px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
   pointer-events: none;
-  background: var(--tambure-blue);
-  border: 1px solid var(--tambure-yellow);
-  border-radius: 8px;
-  opacity: 0.96;
   transform: translate(-50%, -50%);
 }
 
-.instrument-drag-preview .instrument-icon {
-  width: 32px;
-  height: 58px;
+.tambure-exhibit .tambure-instrument-drag-preview svg {
+  width: 90px;
+  height: 52px;
 }
 
-.tambure-exhibit :focus-visible {
-  outline-color: var(--tambure-yellow);
+.tambure-exhibit .tambure-strum {
+  animation: tambure-strum 0.28s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.tambure-exhibit .tambure-note {
+  animation: tambure-note-rise 1.8s linear infinite;
+}
+
+@keyframes tambure-strum {
+  0%, 100% { transform: translateY(-7px); }
+  50% { transform: translateY(9px); }
+}
+
+@keyframes tambure-note-rise {
+  from { transform: translateY(24px); opacity: 0; }
+  30% { opacity: 1; }
+  to { transform: translateY(-60px); opacity: 0; }
 }
 
 @media (max-width: 900px) {
-  .tambure-layout {
-    grid-template-columns: 1fr;
+  .tambure-exhibit .tambure-layout {
+    flex-direction: column;
   }
 
-  .tambure-controls {
-    order: 1;
-  }
-
-  .tambure-stage {
-    order: 2;
+  .tambure-exhibit .tambure-stage,
+  .tambure-exhibit .tambure-controls {
+    width: 100%;
   }
 }
 
 @media (max-width: 600px) {
   .tambure-exhibit {
-    padding: 22px 12px 28px;
+    padding: 20px;
   }
 
-  .tambure-panel {
-    padding: 20px 16px;
-    border-radius: 12px;
+  body .attraction-page.tambure-page > .tambure-exhibit {
+    width: calc(100% - 36px);
+    padding: 20px;
   }
 
-  .tambure-heading {
-    gap: 10px;
+  .attraction-page.tambure-page > .attraction-hero,
+  .attraction-page.tambure-page > .attraction-section,
+  .attraction-page.tambure-page > .tambure-exhibit {
+    margin-bottom: 40px;
   }
 
-  .tambure-heading h2 {
-    font-size: 21px;
+  .attraction-page.tambure-page > :last-child {
+    margin-bottom: 0;
   }
 
-  .tambure-intro > p {
-    margin-left: 38px;
-    font-size: 14px;
+  .attraction-page.tambure-page .tambure-hero {
+    height: 420px;
   }
 
-  .instrument-picker {
+  .attraction-page.tambure-page .tambure-hero .card-img-overlay {
+    padding: 20px 0;
+  }
+
+  .attraction-page.tambure-page .tambure-hero .jumbotron .container {
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+
+
+  .tambure-exhibit .tambure-panel {
+    gap: 20px;
+  }
+
+  .tambure-exhibit .tambure-header h2 {
+    font-size: 29px;
+  }
+
+  .tambure-exhibit .tambure-header p {
+    font-size: 16px;
+  }
+
+  .tambure-exhibit .tambure-layout {
+    gap: 16px;
+  }
+
+  .tambure-exhibit .tambure-stage {
+    min-height: 390px;
+    padding: 8px;
+    border-radius: 18px;
+  }
+
+  .tambure-exhibit .tambure-scene {
+    max-height: 374px;
+  }
+
+  .tambure-exhibit .tambure-instrument-cards {
     gap: 8px;
   }
 
-  .instrument-option {
-    min-height: 100px;
-    padding: 7px;
+  .tambure-exhibit .tambure-instrument-card {
+    min-height: 112px;
+    padding: 10px 6px;
+  }
+
+  .tambure-exhibit .tambure-instrument-card svg {
+    height: 56px;
+  }
+
+  .tambure-exhibit .tambure-instrument-card-name {
+    font-size: 16px;
+  }
+
+  .tambure-exhibit .tambure-instrument-card-role {
     font-size: 12px;
   }
 
-  .instrument-icon {
-    width: 36px;
-    height: 68px;
+  .tambure-exhibit .tambure-info {
+    min-height: 220px;
+    padding: 20px 16px;
   }
 
-  .tambure-stage {
-    height: 300px;
+  .tambure-exhibit .tambure-info h3 {
+    font-size: 22px;
   }
 
-  .musician-illustration {
-    width: 290px;
-    height: 285px;
-  }
-
-  .instrument-holder {
-    top: 55%;
-    width: 145px;
-    height: 190px;
-  }
-
-  .attached-instrument {
-    width: 100px;
-    height: 170px;
-  }
-
-  .tambure-play-hint {
-    top: 9px;
-    left: 10px;
-    max-width: calc(100% - 20px);
-    font-size: 11px;
-  }
-
-  .tambure-audio-control {
-    gap: 6px;
-    margin-top: 12px;
-    padding: 5px 7px;
-  }
-
-  .tambure-play {
-    gap: 5px;
-    padding: 5px 7px;
-    font-size: 12px;
+  .tambure-exhibit .tambure-info > p:not(.tambure-trial-note) {
+    min-height: 48px;
+    font-size: 16px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .instrument-option {
-    transition: none;
+  .tambure-exhibit .tambure-strum,
+  .tambure-exhibit .tambure-note {
+    animation: none;
   }
 
-  .tambure-stage.is-playing .music-note,
-  .tambure-stage.is-playing .attached-instrument {
-    animation: none;
+  .tambure-exhibit .tambure-instrument-card,
+  .tambure-exhibit .tambure-stage {
+    transition: none;
   }
 }

@@ -46,4 +46,5 @@
       document.body.appendChild(modal);
     }
   });
+
 })();
