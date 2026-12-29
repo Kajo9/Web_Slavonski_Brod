@@ -154,6 +154,12 @@ nav.navbar {
   min-height: 68px;
 }
 
+/* Kartice smještaja */
+.card-body .btn.btn-primary {
+  position: relative;
+  top: -18px;
+}
+
 /* OTHER UI */
 
 hr {

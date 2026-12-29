@@ -16,8 +16,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500&family=Montserrat:wght@600;700&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./css/Početna_v2.css">
   <link rel="stylesheet" href="./css/scroll-reveal.css">
-  <link rel="stylesheet" href="./css/site-chrome.css">
+
   <link rel="stylesheet" href="./css/image-popup.css">
+  <link rel="stylesheet" href="./css/site-chrome.css">
 </head>
 <body>
 
@@ -90,7 +91,7 @@
   </nav>
 
   <!-- ==================== CAROUSEL ==================== -->
-  <div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel"
+  <div id="carouselExampleIndicators" class="carousel slide home-carousel" data-ride="carousel"
     role="region" aria-label="Galerija slika Slavonskog Broda">
     <ol class="carousel-indicators">
       <li data-target="#carouselExampleIndicators" data-slide-to="0" class="active"></li>
@@ -106,6 +107,17 @@
       </div>
       <div class="carousel-item">
         <img class="d-block w-100" src="slike/grad-1.jpg" alt="Slavonski Brod - treća slika">
+      </div>
+    </div>
+    <div class="home-carousel__gradient" aria-hidden="true"></div>
+    <div class="home-carousel__content">
+      <div class="home-carousel__container">
+        <h1>Dobro došli u Slavonski Brod</h1>
+        <p>Grad na Savi s bogatom poviješću, tamburom i slavonskim okusima.</p>
+        <div class="home-carousel__actions">
+          <a class="home-carousel__button home-carousel__button--primary" href="#main-content">Istražite atrakcije</a>
+          <a class="home-carousel__button home-carousel__button--secondary" href="./ostalo/Smještaj.html">Planirajte posjet</a>
+        </div>
       </div>
     </div>
     <a class="carousel-control-prev" href="#carouselExampleIndicators" role="button" data-slide="prev">
@@ -129,18 +141,20 @@
   </div>
 
   <!-- ==================== CITAT ==================== -->
-  <img src="./slike/osobe-1.jpg" class="img-fluid hero-image"
-    alt="Obitelj i djeca šetaju u parku pored rijeke Save u Slavonskom Brodu">
-
-  <p class="quote-text slide-up">
-    "Slavonija, moj premili kraju, u tebi živjeti k'o u raju.<br>
-    Svud ravnica puna žitnih polja, najljepša si, Slavonija moja."
-  </p>
+  <section class="home-quote-hero"
+    style="background-image: url('./slike/osobe-1.jpg');"
+    role="img"
+    aria-label="Obitelj i djeca šetaju u parku pored rijeke Save u Slavonskom Brodu">
+    <p class="home-quote-hero__quote">
+      "Slavonija, moj premili kraju, u tebi živjeti k'o u raju.<br>
+      Svud ravnica puna žitnih polja, najljepša si, Slavonija moja."
+    </p>
+  </section>
 
   <!-- ==================== ATRAKCIJE ==================== -->
   <h3 class="section-strip">Atrakcije</h3>
 
-  <main class="container cards-section" id="main-content" role="main">
+  <main class="container cards-section home-attractions" id="main-content" role="main">
     <div class="row cards-row">
 
       <div class="col-sm-12 col-md-6 col-lg-4">
@@ -150,8 +164,8 @@
             data-toggle="modal" data-target="#modal1">
           <div class="card-body">
             <h5 class="card-title">Tvrđava</h5>
-            <p class="card-text">Tvrđava Slavonski Brod je povijesni utvrđeni kompleks smješten na desnoj obali rijeke...</p>
-            <a href="./ostalo/Tvrđava.html" class="btn btn-primary">Saznaj više</a>
+            <p class="card-text">Povijesni utvrđeni kompleks na obali Save.</p>
+            <a href="./ostalo/Tvrđava.html" class="btn btn-primary">Saznaj više →</a>
           </div>
         </div>
       </div>
@@ -163,8 +177,8 @@
             data-toggle="modal" data-target="#modal2">
           <div class="card-body">
             <h5 class="card-title">Korzo</h5>
-            <p class="card-text">Korzo Slavonski Brod je slikovita šetališna zona u samom središtu grada, prepuna trgovina...</p>
-            <a href="./ostalo/Korzo.html" class="btn btn-primary">Saznaj više</a>
+            <p class="card-text">Slikovita šetališna zona u središtu grada, puna trgovina.</p>
+            <a href="./ostalo/Korzo.html" class="btn btn-primary">Saznaj više →</a>
           </div>
         </div>
       </div>
@@ -176,8 +190,8 @@
             data-toggle="modal" data-target="#modal3">
           <div class="card-body">
             <h5 class="card-title">Franjevački samostan</h5>
-            <p class="card-text">Povijesni samostan u Brodu; zapisi o djelovanju franjevaca u brodskoj župi sežu...</p>
-            <a href="./ostalo/Franjevački_samostan.html" class="btn btn-primary">Saznaj više</a>
+            <p class="card-text">Povijesni samostan i zapisi o djelovanju franjevaca u brodskoj župi.</p>
+            <a href="./ostalo/Franjevački_samostan.html" class="btn btn-primary">Saznaj više →</a>
           </div>
         </div>
       </div>
@@ -250,7 +264,7 @@
     </div>
   </div>
 
-    <!-- ==================== FOOTER ==================== -->
+        <!-- ==================== FOOTER ==================== -->
   <footer class="footer">
     <div class="container">
       <div class="footer-columns">
@@ -267,13 +281,13 @@
         <div class="footer-column">
           <h5>Mediji</h5>
           <div class="footer-icons">
-            <a href="https://www.instagram.com/" target="_blank" aria-label="Instagram">
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
               <i class="fa fa-instagram fa-lg" aria-hidden="true"></i>
             </a>
-            <a href="https://twitter.com/" target="_blank" aria-label="Twitter">
+            <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
               <i class="fa fa-twitter fa-lg" aria-hidden="true"></i>
             </a>
-            <a href="https://www.facebook.com/" target="_blank" aria-label="Facebook">
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
               <i class="fa fa-facebook-official fa-lg" aria-hidden="true"></i>
             </a>
           </div>
@@ -295,6 +309,8 @@
       <p>&copy; 2024 Grad Slavonski Brod. Sva prava pridržana.</p>
     </div>
   </footer>
+
+
 
 
   <script src="./js/scroll-reveal.js"></script>

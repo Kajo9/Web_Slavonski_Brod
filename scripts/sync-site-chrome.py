@@ -93,13 +93,13 @@ FOOTER_OSTALO = """  <!-- ==================== FOOTER ==================== -->
         <div class="footer-column">
           <h5>Mediji</h5>
           <div class="footer-icons">
-            <a href="https://www.instagram.com/" target="_blank" aria-label="Instagram">
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
               <i class="fa fa-instagram fa-lg" aria-hidden="true"></i>
             </a>
-            <a href="https://twitter.com/" target="_blank" aria-label="Twitter">
+            <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
               <i class="fa fa-twitter fa-lg" aria-hidden="true"></i>
             </a>
-            <a href="https://www.facebook.com/" target="_blank" aria-label="Facebook">
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
               <i class="fa fa-facebook-official fa-lg" aria-hidden="true"></i>
             </a>
           </div>
@@ -140,13 +140,13 @@ FOOTER_ROOT = """  <!-- ==================== FOOTER ==================== -->
         <div class="footer-column">
           <h5>Mediji</h5>
           <div class="footer-icons">
-            <a href="https://www.instagram.com/" target="_blank" aria-label="Instagram">
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
               <i class="fa fa-instagram fa-lg" aria-hidden="true"></i>
             </a>
-            <a href="https://twitter.com/" target="_blank" aria-label="Twitter">
+            <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
               <i class="fa fa-twitter fa-lg" aria-hidden="true"></i>
             </a>
-            <a href="https://www.facebook.com/" target="_blank" aria-label="Facebook">
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
               <i class="fa fa-facebook-official fa-lg" aria-hidden="true"></i>
             </a>
           </div>
@@ -198,8 +198,9 @@ def ensure_site_chrome_link(text: str, link_line: str) -> str:
 
 def process_ostalo(path: Path) -> bool:
     original = path.read_text(encoding="utf-8")
+    has_skip_link = SKIP_RE.search(original) is not None
     text = SKIP_RE.sub("\n", original)
-    nav_block = SKIP_LINK + NAVBAR_OSTALO
+    nav_block = (SKIP_LINK if has_skip_link else "") + NAVBAR_OSTALO
     if not NAV_RE.search(text):
         print(f"WARN {path.name}: navbar not found")
         return False

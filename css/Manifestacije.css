@@ -28,29 +28,6 @@ body {
    ACCESSIBILITY
    ========================================================= */
 
-.skip-link {
-    position: absolute;
-    left: -9999px;
-    top: 10px;
-
-    z-index: 9999;
-
-    padding: 10px 16px;
-
-    background: #FFD700;
-    color: #000091;
-
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 700;
-
-    text-decoration: none;
-}
-
-.skip-link:focus {
-    left: 15px;
-}
-
-
 a:focus,
 button:focus {
     outline: 3px solid #FFD700;
@@ -76,104 +53,10 @@ p {
     font-family: 'Quicksand', sans-serif;
 }
 
-
-/* =========================================================
-   NAVBAR (Korigirano i usklađeno)
-   ========================================================= */
-
-nav.navbar {
-    background-color: #000091;
-}
-
-.navbar-brand {
-    display: flex;
-    align-items: center;
-    color: white !important; /* Osigurava bijela slova bez obzira na HTML klasu */
-}
-
-.navbar-brand img {
-    height: 36px;
-    width: auto;
-    margin-right: 8px;
-}
-
-.nav-item {
-    padding-right: 20px;
-}
-
-.nav-link {
-    color: white !important; /* Osigurava bijela slova za linkove */
-    transition: color 0.25s ease;
-}
-
-.nav-link:hover, 
-.nav-link.active {
-    color: #FFD700 !important;
-}
-
-.navbar .dropdown-toggle {
-    color: white;
-}
-
-/* --- Vraćen stil za Dropdown --- */
-/* Zadržavamo ovaj dio kako se padajući izbornik ne bi raspao 
-   ako ne koristite Bootstrap button klase u HTML-u */
-
-.dropdown-menu {
-    margin-top: 8px;
-    border: none;
-    border-radius: 0;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-}
-
-.dropdown-item {
-    padding: 9px 18px;
-    color: #000091;
-    font-family: 'Quicksand', sans-serif;
-    font-weight: 500;
-}
-
-.dropdown-item:hover,
-.dropdown-item:focus {
-    background: #f1f4fa;
-    color: #000091;
-}
-
-.dropdown-item.active {
-    background: #000091;
-    color: white;
-}
-
-/* Dropdown */
-
-.dropdown-menu {
-    margin-top: 8px;
-
-    border: none;
-    border-radius: 0;
-
-    box-shadow:
-        0 10px 30px rgba(0, 0, 0, 0.15);
-}
-
-.dropdown-item {
-    padding: 9px 18px;
-
-    color: #000091;
-
-    font-family: 'Quicksand', sans-serif;
-    font-weight: 500;
-}
-
-.dropdown-item:hover,
-.dropdown-item:focus {
-    background: #f1f4fa;
-    color: #000091;
-}
-
-.dropdown-item.active {
-    background: #000091;
-    color: white;
+.navbar {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
 }
 
 
@@ -828,44 +711,6 @@ nav.navbar {
 
 @media (max-width: 991px) {
 
-    .navbar {
-        padding: 10px 15px;
-    }
-
-    .navbar-nav {
-        align-items: flex-start;
-
-        padding-top: 15px;
-    }
-
-    .nav-item {
-        padding-right: 0;
-    }
-
-    .dropdown-menu {
-        box-shadow: none;
-
-        background: rgba(0, 0, 145, 0.95);
-    }
-
-    .dropdown-item {
-        color: white;
-    }
-
-    .dropdown-item:hover,
-    .dropdown-item:focus {
-        background: rgba(255, 255, 255, 0.1);
-
-        color: #FFD700;
-    }
-
-    .dropdown-item.active {
-        background: rgba(255, 215, 0, 0.15);
-
-        color: #FFD700;
-    }
-
-
     /* Hero */
 
     .manifestacije-hero {
@@ -1057,15 +902,6 @@ nav.navbar {
    ========================================================= */
 
 @media (max-width: 576px) {
-
-    .navbar-brand {
-        font-size: 15px;
-    }
-
-    .navbar-brand img {
-        height: 32px;
-    }
-
 
     .manifestacije-hero {
         height: 350px;
