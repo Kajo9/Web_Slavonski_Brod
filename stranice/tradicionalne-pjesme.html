@@ -22,14 +22,14 @@
 <link rel="stylesheet" href="../css/site-chrome.css">
 </head>
 
-<body>
+<body class="site-page">
 
 <!-- NAVBAR -->
-     <a href="#main-content" class="skip-link">Skoči na glavni sadržaj</a>
+  <a href="#main-content" class="skip-link">Skoči na glavni sadržaj</a>
 
   <!-- ==================== NAVBAR ==================== -->
   <nav class="navbar navbar-dark navbar-expand-lg" role="navigation" aria-label="Glavna navigacija">
-    <div class="container">
+    <div class="container site-container">
       <a class="navbar-brand" href="../index.html">
         <img src="../assets/slike/grb-sb.png" alt="Grb Slavonski Brod"> Grad Slavonski Brod
       </a>
@@ -92,6 +92,8 @@
       </div>
     </div>
   </nav>
+
+
 
 
 <!-- HERO -->
@@ -214,9 +216,9 @@
 </div>
 </main>
 
-      <!-- ==================== FOOTER ==================== -->
+          <!-- ==================== FOOTER ==================== -->
   <footer class="footer">
-    <div class="container">
+    <div class="container site-container">
       <div class="footer-columns">
 
         <div class="footer-column">
@@ -256,13 +258,16 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <p>&copy; 2024 Grad Slavonski Brod. Sva prava pridržana.</p>
+      <p>&copy; <span data-current-year></span> Grad Slavonski Brod. Sva prava pridržana.</p>
     </div>
   </footer>
 
 
 
 
+
+
   <script src="../js/scroll-reveal.js"></script>
+  <script src="../js/site-chrome.js"></script>
 </body>
 </html>

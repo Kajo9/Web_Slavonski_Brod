@@ -10,6 +10,7 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
   <link rel="stylesheet" href="../css/Šetalište_pokraj_Save.css">
+  <link rel="stylesheet" href="../css/attraction-detail.css">
   <link rel="stylesheet" href="../css/scroll-reveal.css">
 
   <link rel="stylesheet" href="../css/image-popup.css">
@@ -21,13 +22,12 @@
   <title>Slavonski Brod</title>
   <link rel="stylesheet" href="../css/site-chrome.css">
 </head>
-<body>
-
-    <a href="#main-content" class="skip-link">Skoči na glavni sadržaj</a>
+<body class="site-page setaliste-page">
+  <a href="#main-content" class="skip-link">Skoči na glavni sadržaj</a>
 
   <!-- ==================== NAVBAR ==================== -->
   <nav class="navbar navbar-dark navbar-expand-lg" role="navigation" aria-label="Glavna navigacija">
-    <div class="container">
+    <div class="container site-container">
       <a class="navbar-brand" href="../index.html">
         <img src="../assets/slike/grb-sb.png" alt="Grb Slavonski Brod"> Grad Slavonski Brod
       </a>
@@ -92,7 +92,9 @@
   </nav>
 
 
-  <div class="card bg-dark text-white" id="main-content" style="margin-bottom: 20px;">
+
+
+  <section class="attraction-hero" id="main-content">
     <img class="card-img" src="../assets/slike/sava-2.jpg" alt="Šetalište pokraj Save">
     <div class="card-img-overlay">
       <div class="jumbotron jumbotron-fluid">
@@ -106,22 +108,21 @@
         </div>
       </div>
     </div>
-  </div>
+  </section>
 
   <div class="content-section">
     <h2>Općenito o Šetalištu pokraj Save</h2>
     <p class="opis">
-      Šetalište pokraj Save u Slavonskom Brodu popularno je mjesto za šetnju, rekreaciju i druženje.
-      Uz rijeku Savu proteže se duga biciklistička i pješačka staza koja je jedno od omiljenih mjesta
-      za građane tijekom cijele godine.
+      Šetalište braće Radić, koje mnogi Brođani zovu jednostavno kej, jedan je od najprepoznatljivijih dijelova grada. Proteže se uz rijeku Savu od Trga Ivane Brlić-Mažuranić prema Poloju i povezuje gradsko središte sa zelenilom uz obalu.
     </p>
     <p class="opis">
-      Posebno je zanimljivo što se smatra jednim od najdužih riječnih šetališta u Hrvatskoj.
-      Proteže se od ušća Mrsunje pa sve do gradskih bazena, a dodatno se nastavlja prema Poloju.
+      Ovaj se prostor tijekom desetljeća znatno promijenio. Još šezdesetih godina prošloga stoljeća uz njega su stajali drveni stadion, poznata gostionica „Otok sreće” i zgrada stare gradske malte, u kojoj su se naplaćivale pristojbe za ulazak u grad i na sajam.
     </p>
     <p class="opis">
-      Uz šetalište se nalazi i Splavarska ulica, jedinstvena u Hrvatskoj, gdje se nalaze splavovi
-      na kojima ljudi borave, druže se i provode vrijeme uz rijeku Savu.
+      Važno proširenje uslijedilo je 2019. godine, kada je šetalište produženo do savskog mosta za oko 600 metara.
+    </p>
+    <p class="opis">
+      Danas je kej omiljeno mjesto za šetnju, rekreaciju i predah uz rijeku. Pogled na Savu i blizina Korza i Tvrđave čine ga nezaobilaznim dijelom razgledavanja Slavonskog Broda.
     </p>
   </div>
 
@@ -189,9 +190,9 @@
     </div>
   </div>
 
-        <!-- ==================== FOOTER ==================== -->
+            <!-- ==================== FOOTER ==================== -->
   <footer class="footer">
-    <div class="container">
+    <div class="container site-container">
       <div class="footer-columns">
 
         <div class="footer-column">
@@ -231,9 +232,11 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <p>&copy; 2024 Grad Slavonski Brod. Sva prava pridržana.</p>
+      <p>&copy; <span data-current-year></span> Grad Slavonski Brod. Sva prava pridržana.</p>
     </div>
   </footer>
+
+
 
 
 
@@ -254,5 +257,6 @@
 
   <script src="../js/scroll-reveal.js"></script>
   <script src="../js/image-popup.js"></script>
+  <script src="../js/site-chrome.js"></script>
 </body>
 </html>

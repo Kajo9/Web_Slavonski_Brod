@@ -25,12 +25,12 @@
   <link rel="stylesheet" href="../css/site-chrome.css">
 </head>
 
-<body>
+<body class="site-page">
   <a href="#main-content" class="skip-link">Skoči na glavni sadržaj</a>
 
   <!-- ==================== NAVBAR ==================== -->
   <nav class="navbar navbar-dark navbar-expand-lg" role="navigation" aria-label="Glavna navigacija">
-    <div class="container">
+    <div class="container site-container">
       <a class="navbar-brand" href="../index.html">
         <img src="../assets/slike/grb-sb.png" alt="Grb Slavonski Brod"> Grad Slavonski Brod
       </a>
@@ -46,8 +46,9 @@
             </a>
           </li>
           <li class="nav-item dropdown">
-            <button class="btn btn-outline-warning dropdown-toggle" type="button" id="dropdownAtrakcije"
-              data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <button class="btn btn-outline-warning dropdown-toggle" type="button"
+              id="dropdownAtrakcije" data-toggle="dropdown"
+              aria-haspopup="true" aria-expanded="false">
               Atrakcije
             </button>
             <div class="dropdown-menu" aria-labelledby="dropdownAtrakcije">
@@ -64,8 +65,9 @@
             </div>
           </li>
           <li class="nav-item dropdown">
-            <button class="btn btn-outline-warning dropdown-toggle" type="button" id="dropdownTradicije"
-              data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <button class="btn btn-outline-warning dropdown-toggle" type="button"
+              id="dropdownTradicije" data-toggle="dropdown"
+              aria-haspopup="true" aria-expanded="false">
               Tradicije
             </button>
             <div class="dropdown-menu" aria-labelledby="dropdownTradicije">
@@ -91,6 +93,8 @@
       </div>
     </div>
   </nav>
+
+
 
   <div class="about-page" id="main-content">
     <section class="about-hero" aria-label="Slavonski Brod">
@@ -422,9 +426,9 @@
       });
     });
   </script>
-      <!-- ==================== FOOTER ==================== -->
+          <!-- ==================== FOOTER ==================== -->
   <footer class="footer">
-    <div class="container">
+    <div class="container site-container">
       <div class="footer-columns">
 
         <div class="footer-column">
@@ -464,13 +468,16 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <p>&copy; 2024 Grad Slavonski Brod. Sva prava pridržana.</p>
+      <p>&copy; <span data-current-year></span> Grad Slavonski Brod. Sva prava pridržana.</p>
     </div>
   </footer>
 
 
+
+
   <script src="../js/image-popup.js"></script>
   <script src="../js/scroll-reveal.js"></script>
+  <script src="../js/site-chrome.js"></script>
 </body>
 
 </html>

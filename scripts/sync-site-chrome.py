@@ -11,7 +11,7 @@ SKIP_LINK = """  <a href="#main-content" class="skip-link">Skoči na glavni sadr
 
 NAVBAR_OSTALO = """  <!-- ==================== NAVBAR ==================== -->
   <nav class="navbar navbar-dark navbar-expand-lg" role="navigation" aria-label="Glavna navigacija">
-    <div class="container">
+    <div class="container site-container">
       <a class="navbar-brand" href="../index.html">
         <img src="../assets/slike/grb-sb.png" alt="Grb Slavonski Brod"> Grad Slavonski Brod
       </a>
@@ -78,7 +78,7 @@ NAVBAR_OSTALO = """  <!-- ==================== NAVBAR ==================== -->
 
 FOOTER_OSTALO = """  <!-- ==================== FOOTER ==================== -->
   <footer class="footer">
-    <div class="container">
+    <div class="container site-container">
       <div class="footer-columns">
 
         <div class="footer-column">
@@ -118,14 +118,14 @@ FOOTER_OSTALO = """  <!-- ==================== FOOTER ==================== -->
       </div>
     </div>
     <div class="footer-bottom">
-      <p>&copy; 2024 Grad Slavonski Brod. Sva prava pridržana.</p>
+      <p>&copy; <span data-current-year></span> Grad Slavonski Brod. Sva prava pridržana.</p>
     </div>
   </footer>
 """
 
 FOOTER_ROOT = """  <!-- ==================== FOOTER ==================== -->
   <footer class="footer">
-    <div class="container">
+    <div class="container site-container">
       <div class="footer-columns">
 
         <div class="footer-column">
@@ -165,7 +165,7 @@ FOOTER_ROOT = """  <!-- ==================== FOOTER ==================== -->
       </div>
     </div>
     <div class="footer-bottom">
-      <p>&copy; 2024 Grad Slavonski Brod. Sva prava pridržana.</p>
+      <p>&copy; <span data-current-year></span> Grad Slavonski Brod. Sva prava pridržana.</p>
     </div>
   </footer>
 """
@@ -196,6 +196,28 @@ def ensure_site_chrome_link(text: str, link_line: str) -> str:
     return re.sub(r"</head>", link_line + "</head>", text, count=1, flags=re.IGNORECASE)
 
 
+def ensure_site_chrome_script(text: str, script_src: str) -> str:
+    script_line = f'  <script src="{script_src}"></script>\n'
+    if "site-chrome.js" in text:
+        return text
+    return re.sub(r"</body>", script_line + "</body>", text, count=1, flags=re.IGNORECASE)
+
+
+def ensure_site_page_class(text: str) -> str:
+    match = re.search(r"<body([^>]*)>", text, flags=re.IGNORECASE)
+    if not match:
+        return text
+    body_attrs = match.group(1)
+    class_match = re.search(r'\bclass="([^"]*)"', body_attrs, flags=re.IGNORECASE)
+    if class_match:
+        classes = class_match.group(1)
+        if "site-page" not in classes.split():
+            body_attrs = body_attrs[:class_match.start(1)] + classes + " site-page" + body_attrs[class_match.end(1):]
+    else:
+        body_attrs += ' class="site-page"'
+    return text[:match.start()] + "<body" + body_attrs + ">" + text[match.end():]
+
+
 def process_ostalo(path: Path) -> bool:
     original = path.read_text(encoding="utf-8")
     has_skip_link = SKIP_RE.search(original) is not None
@@ -212,6 +234,8 @@ def process_ostalo(path: Path) -> bool:
         print(f"WARN {path.name}: footer count {n}")
     text = STRAY_FOOTER_RE.sub("\n", text)
     text = ensure_site_chrome_link(text, SITE_CHROME_LINK_OSTALO)
+    text = ensure_site_chrome_script(text, "../js/site-chrome.js")
+    text = ensure_site_page_class(text)
     if text != original:
         path.write_text(text, encoding="utf-8")
         return True
@@ -224,6 +248,8 @@ def process_pocetna(path: Path) -> bool:
     if n != 1:
         print(f"WARN {path.name}: footer count {n}")
     text = ensure_site_chrome_link(text, SITE_CHROME_LINK_ROOT)
+    text = ensure_site_chrome_script(text, "./js/site-chrome.js")
+    text = ensure_site_page_class(text)
     if text != original:
         path.write_text(text, encoding="utf-8")
         return True
