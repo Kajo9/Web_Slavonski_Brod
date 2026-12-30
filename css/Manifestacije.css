@@ -961,3 +961,42 @@ p {
         animation: none !important;
     }
 }
+
+body.manifestations-page .intro-section,
+body.manifestations-page .manifestation-section,
+body.manifestations-page .program-section {
+    padding-right: 0;
+    padding-left: 0;
+}
+
+body.manifestations-page .intro-content,
+body.manifestations-page .section-heading {
+    width: 100%;
+    max-width: none;
+    margin-right: 0;
+    margin-left: 0;
+    text-align: left;
+}
+
+body.manifestations-page .heading-line {
+    margin-right: 0;
+    margin-left: 0;
+}
+
+body.manifestations-page .intro-content p,
+body.manifestations-page .section-heading p,
+body.manifestations-page .program-content p {
+    width: 100%;
+    max-width: none;
+    margin-right: 0;
+    margin-left: 0;
+    text-align: left;
+}
+
+body.manifestations-page .gastronomy-feature,
+body.manifestations-page .program-box {
+    width: 100%;
+    max-width: none;
+    margin-right: 0;
+    margin-left: 0;
+}

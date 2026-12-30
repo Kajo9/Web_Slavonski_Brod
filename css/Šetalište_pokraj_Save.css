@@ -22,7 +22,7 @@ textarea:focus {
 }
 
 .btn.btn-primary:hover {
-    background-color: #FFC107; 
+    background-color: #FFC107;
 }
 
 /* SKIP LINK */
@@ -387,5 +387,48 @@ footer.footer {
 
   .video-container iframe {
     height: clamp(200px, 56.25vw, 615px);
+  }
+}
+
+/* Jednaki razmaci kao na Korzu */
+body.setaliste-page .content-section {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 36px 24px 0;
+}
+
+body.setaliste-page .content-section h2 {
+  margin: 0 0 22px;
+  line-height: 1.3;
+}
+
+body.setaliste-page .content-section p.opis {
+  max-width: none;
+  margin: 0 0 14px;
+  border-bottom: 0;
+  line-height: 1.6;
+}
+
+body.setaliste-page .content-section p.opis:last-child {
+  margin-bottom: 0;
+}
+
+body.setaliste-page .content-section + .content-section {
+  padding-top: 20px;
+  padding-bottom: 18px;
+}
+
+@media (max-width: 576px) {
+  body.setaliste-page .content-section {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  body.setaliste-page .content-section h2 {
+    margin-bottom: 18px;
+  }
+
+  body.setaliste-page .content-section p.opis {
+    margin-bottom: 12px;
   }
 }
