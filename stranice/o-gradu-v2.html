@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="hr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.4/dist/jquery.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="../css/O_gradu_v2.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Bebas+Neue&display=swap"
+    rel="stylesheet">
+  <title>Slavonski Brod</title>
+
+  <link rel="stylesheet" href="../css/image-popup.css">
+  <link rel="stylesheet" href="../css/scroll-reveal.css">
+  <link rel="stylesheet" href="../css/site-chrome.css">
+</head>
+
+<body>
+  <a href="#main-content" class="skip-link">Skoči na glavni sadržaj</a>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <nav class="navbar navbar-dark navbar-expand-lg" role="navigation" aria-label="Glavna navigacija">
+    <div class="container">
+      <a class="navbar-brand" href="../index.html">
+        <img src="../assets/slike/grb-sb.png" alt="Grb Slavonski Brod"> Grad Slavonski Brod
+      </a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="../index.html">
+              <i class="fa fa-home" aria-hidden="true"></i> Home
+            </a>
+          </li>
+          <li class="nav-item dropdown">
+            <button class="btn btn-outline-warning dropdown-toggle" type="button" id="dropdownAtrakcije"
+              data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              Atrakcije
+            </button>
+            <div class="dropdown-menu" aria-labelledby="dropdownAtrakcije">
+              <a class="dropdown-item" href="atrakcije.html">Sve atrakcije</a>
+              <div class="dropdown-divider" style="border-top: 1px solid #ffc107;"></div>
+              <a class="dropdown-item" href="tvrdava.html">Tvrđava Brod</a>
+              <a class="dropdown-item" href="industrijski-park.html">Industrijski park</a>
+              <a class="dropdown-item" href="kuca-tambure.html">Kuća Tambure</a>
+              <a class="dropdown-item" href="franjevacki-samostan.html">Franjevački samostan</a>
+              <a class="dropdown-item" href="kuca-brlicevih.html">Kuća Brlićevih</a>
+              <a class="dropdown-item" href="muzej.html">Muzej Brodskog Posavlja</a>
+              <a class="dropdown-item" href="korzo.html">Korzo</a>
+              <a class="dropdown-item" href="setaliste-pokraj-save.html">Šetalište pokraj Save</a>
+            </div>
+          </li>
+          <li class="nav-item dropdown">
+            <button class="btn btn-outline-warning dropdown-toggle" type="button" id="dropdownTradicije"
+              data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              Tradicije
+            </button>
+            <div class="dropdown-menu" aria-labelledby="dropdownTradicije">
+              <a class="dropdown-item" href="tradicija.html">Sve tradicije</a>
+              <div class="dropdown-divider" style="border-top: 2px solid #ffc107;"></div>
+              <a class="dropdown-item" href="tradicionalne-pjesme.html">Tradicionalne pjesme</a>
+              <a class="dropdown-item" href="tradicionalna-kuhinja.html">Tradicionalna kuhinja</a>
+              <a class="dropdown-item" href="slavonski-obicaji.html">Slavonski običaji</a>
+              <a class="dropdown-item" href="manifestacije.html">Manifestacije</a>
+              <a class="dropdown-item" href="narodne-nosnje.html">Narodne nošnje</a>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="o-gradu-v2.html">O gradu</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="smjestaj.html">Smještaj</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="kontakt.html">Kontakt</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="about-page" id="main-content">
+    <section class="about-hero" aria-label="Slavonski Brod">
+      <img src="../assets/slike/o-gradu.jpg" alt="Slavonski Brod i Sava">
+      <div class="about-hero-overlay">
+        <span>DOBRO DOŠLI U</span>
+        <h1>Slavonski Brod</h1>
+        <p>Grad na Savi, srce Slavonije.</p>
+      </div>
+      <a href="#history" class="hero-scroll-indicator" aria-label="Pomakni se na kratku povijest">
+        <span class="hero-scroll-arrow"></span>
+      </a>
+    </section>
+
+    <section class="history-section" id="history">
+      <div class="history-inner">
+        <h2 class="history-reveal">Kratka povijest</h2>
+
+        <div class="history-timeline history-reveal" aria-label="Povijesni razvoj Slavonskog Broda">
+          <svg class="history-timeline-svg" viewBox="0 0 1200 240" preserveAspectRatio="none" aria-hidden="true">
+
+            <!-- SUPTILAN TOK SAVE -->
+            <path class="river-flow" d="M10 165
+           C140 145 250 155 370 165
+           S600 185 740 160
+           S980 145 1190 165" />
+
+            <!-- GLAVNI KOLNIK MOSTA -->
+            <path class="bridge-deck" d="M55 112 L1145 112" />
+
+            <!-- DONJI RUB MOSTA -->
+            <path class="bridge-lower" d="M55 130 L1145 130" />
+
+            <!-- GORNJI LUK LIJEVO -->
+            <path class="bridge-arch" d="
+        M55 112
+        C150 112 185 32 300 32
+        C415 32 450 112 545 112
+        " />
+
+            <!-- GORNJI LUK DESNO -->
+            <path class="bridge-arch" d="
+        M655 112
+        C750 112 785 32 900 32
+        C1015 32 1050 112 1145 112
+        " />
+
+            <!-- DIJAGONALNA KONSTRUKCIJA LIJEVO -->
+            <path class="bridge-truss" d="
+        M75 110 L125 72
+        M125 72 L175 110
+
+        M175 110 L225 72
+        M225 72 L275 110
+
+        M275 110 L325 72
+        M325 72 L375 110
+
+        M375 110 L425 72
+        M425 72 L475 110
+
+        M475 110 L525 72
+        M525 72 L545 112
+        " />
+
+            <!-- DIJAGONALNA KONSTRUKCIJA DESNO -->
+            <path class="bridge-truss" d="
+        M675 110 L725 72
+        M725 72 L775 110
+
+        M775 110 L825 72
+        M825 72 L875 110
+
+        M875 110 L925 72
+        M925 72 L975 110
+
+        M975 110 L1025 72
+        M1025 72 L1075 110
+
+        M1075 110 L1125 72
+        M1125 72 L1145 112
+        " />
+
+            <!-- SREDIŠNJI VERTIKALNI NOSAČI -->
+            <path class="bridge-support" d="
+        M175 110 L175 158
+        M300 32 L300 158
+        M425 110 L425 158
+
+        M775 110 L775 158
+        M900 32 L900 158
+        M1025 110 L1025 158
+        " />
+
+            <!-- DODATNI VERTIKALNI NOSAČI -->
+            <path class="bridge-support" d="
+        M110 110 L110 145
+        M240 110 L240 145
+        M360 110 L360 145
+        M485 110 L485 145
+
+        M715 110 L715 145
+        M840 110 L840 145
+        M960 110 L960 145
+        M1090 110 L1090 145
+        " />
+
+            <!-- STUPOVI LIJEVO -->
+            <path class="bridge-pillar" d="
+        M280 158 L320 158
+        M290 158 L290 128
+        M310 158 L310 128
+        " />
+
+            <!-- STUPOVI DESNO -->
+            <path class="bridge-pillar" d="
+        M880 158 L920 158
+        M890 158 L890 128
+        M910 158 L910 128
+        " />
+          </svg>
+
+          <div class="history-point-wrap history-reveal delay-1">
+            <button type="button" class="history-point" data-history-title="Brod" data-history-year="13. stoljeće"
+              data-history-image="../assets/slike/o-gradu-brod.jpg"
+              data-history-text="Područje Slavonskog Broda naseljeno je od prapovijesti, a u rimsko doba na prostoru današnjega grada nalazila se važna poštanska i prometna postaja Marsonija, smještena na raskrižju najvažnijih pravaca. U srednjovjekovnim pisanim izvorima Brod se pod tim imenom prvi put spominje 20. srpnja 1244. godine u povelji ugarsko-hrvatskog kralja Bele IV. Nalazio se na ušću Mrsunje u Savu, a tijekom stoljeća bio je poprište brojnih povijesnih zbivanja sve do oslobođenja od osmanske vlasti 1691. godine."
+              aria-label="Brod, 13. stoljeće">
+              <span></span>
+            </button>
+            <div class="history-tooltip">
+              <img src="../assets/slike/o-gradu-brod.jpg"
+                alt="Brod i Sava">
+              <div class="history-tooltip-body">
+                <h4>Brod</h4>
+                <p class="history-tooltip-meta">13. stoljeće</p>
+                <p>Područje današnjeg Broda naseljeno je još od prapovijesti (antička Marsonija), a pod imenom Brod prvi
+                  se put spominje 20. srpnja 1244. godine.</p>
+                <button type="button" class="history-tooltip-link" data-history-title="Brod"
+                  data-history-year="13. stoljeće" data-history-image=""
+                  data-history-text="Područje Slavonskog Broda naseljeno je od prapovijesti, a u rimsko doba na prostoru današnjega grada nalazila se važna poštanska i prometna postaja Marsonija, smještena na raskrižju najvažnijih pravaca. U srednjovjekovnim pisanim izvorima Brod se pod tim imenom prvi put spominje 20. srpnja 1244. godine u povelji ugarsko-hrvatskog kralja Bele IV. Nalazio se na ušću Mrsunje u Savu, a tijekom stoljeća bio je poprište brojnih povijesnih zbivanja sve do oslobođenja od osmanske vlasti 1691. godine.">Saznaj
+                  više →</button>
+              </div>
+            </div>
+            <div class="history-point-label">
+              <h4>Brod</h4>
+              <p>13. stoljeće</p>
+            </div>
+          </div>
+
+          <div class="history-point-wrap history-reveal delay-2">
+            <button type="button" class="history-point" data-history-title="Tvrđava Brod"
+              data-history-year="18. stoljeće"
+              data-history-image="../assets/slike/o-gradu-tvrdava.jpg"
+              data-history-text="U Brodu, kao važnom strateškom i prometnom mjestu koje je kontroliralo prijelaz prema Turskoj, Austrija između 1715. i 1780. godine gradi veliku Carsku i kraljevsku slavonsku pograničnu tvrđavu Brod. Dio je velikog obrambenog sustava na granici kojeg je u prvoj polovici 18. stoljeća koncipirao princ Eugen Savojski. Tvrđava pravilnog zvjezdolikog oblika sagrađena je zemljanim nabojem, opekom i drvetom, a bila je predviđena za smještaj 4.000 vojnika i 150 topova. Danas predstavlja jedinstven i monumentalni primjer vojne fortifikacijske arhitekture 18. stoljeća u Hrvatskoj."
+              aria-label="Tvrđava Brod, 18. stoljeće">
+              <span></span>
+            </button>
+            <div class="history-tooltip">
+              <img src="../assets/slike/o-gradu-tvrdava.jpg"
+                alt="Tvrđava Brod">
+              <div class="history-tooltip-body">
+                <h4>Tvrđava Brod</h4>
+                <p class="history-tooltip-meta">18. stoljeće</p>
+                <p>Austrija u vremenu od 1715. do 1780. godine gradi veliku Carsku i kraljevsku slavonsku pograničnu
+                  tvrđavu Brod prema nacrtima princa Eugena Savojskog.</p>
+                <button type="button" class="history-tooltip-link" data-history-title="Tvrđava Brod"
+                  data-history-year="18. stoljeće"
+                  data-history-image="../assets/slike/o-gradu-tvrdava.jpg"
+                  data-history-text="U Brodu, kao važnom strateškom i prometnom mjestu koje je kontroliralo prijelaz prema Turskoj, Austrija između 1715. i 1780. godine gradi veliku Carsku i kraljevsku slavonsku pograničnu tvrđavu Brod. Dio je velikog obrambenog sustava na granici kojeg je u prvoj polovici 18. stoljeća koncipirao princ Eugen Savojski. Tvrđava pravilnog zvjezdolikog oblika sagrađena je zemljanim nabojem, opekom i drvetom, a bila je predviđena za smještaj 4.000 vojnika i 150 topova. Danas predstavlja jedinstven i monumentalni primjer vojne fortifikacijske arhitekture 18. stoljeća u Hrvatskoj.">Saznaj
+                  više →</button>
+              </div>
+            </div>
+            <div class="history-point-label">
+              <h4>Tvrđava Brod</h4>
+              <p>18. stoljeće</p>
+            </div>
+          </div>
+
+          <div class="history-point-wrap history-reveal delay-3">
+            <button type="button" class="history-point" data-history-title="Razvoj i procvat"
+              data-history-year="18./19. stoljeće"
+              data-history-image="../assets/slike/o-gradu-razvoj.png"
+              data-history-text="Kako vojne vlasti dugo nisu dozvoljavale gradnju kuća od čvrstog materijala unutar dometa tvrđavskih topova, stari Brod je veći dio 18. i 19. stoljeća bio naselje malih drvenih kućica. Nakon što je tvrđava sredinom 19. stoljeća izgubila obrambenu ulogu, grad 1871. godine službeno dobiva naziv Brod na Savi. Dolazak željeznice 1878. godine te otvaranje stalnog cestovnog mosta preko rijeke Save 1879. godine pokreću snažan gospodarski, prometni, obrtnički i građevinski uzlet u stilu historicizma i secesije."
+              aria-label="Razvoj i procvat, 18./19. stoljeće">
+              <span></span>
+            </button>
+            <div class="history-tooltip">
+              <img src="../assets/slike/o-gradu-razvoj.png"
+                alt="Razvoj i procvat grada">
+              <div class="history-tooltip-body">
+                <h4>Razvoj i procvat</h4>
+                <p class="history-tooltip-meta">18./19. stoljeće</p>
+                <p>Godine 1871. grad dobiva status slobodnoga kraljevskog grada i naziv Brod na Savi, dok dolazak
+                  željeznice (1878.) i mosta (1879.) potiču snažan razvoj.</p>
+                <button type="button" class="history-tooltip-link" data-history-title="Razvoj i procvat"
+                  data-history-year="18./19. stoljeće"
+                  data-history-image="../assets/slike/o-gradu-razvoj.png"
+                  data-history-text="Kako vojne vlasti dugo nisu dozvoljavale gradnju kuća od čvrstog materijala unutar dometa tvrđavskih topova, stari Brod je veći dio 18. i 19. stoljeća bio naselje malih drvenih kućica. Nakon što je tvrđava sredinom 19. stoljeća izgubila obrambenu ulogu, grad 1871. godine službeno dobiva naziv Brod na Savi. Dolazak željeznice 1878. godine te otvaranje stalnog cestovnog mosta preko rijeke Save 1879. godine pokreću snažan gospodarski, prometni, obrtnički i građevinski uzlet u stilu historicizma i secesije.">Saznaj
+                  više →</button>
+              </div>
+            </div>
+            <div class="history-point-label">
+              <h4>Razvoj i procvat</h4>
+              <p>18./19. stoljeće</p>
+            </div>
+          </div>
+
+          <div class="history-point-wrap history-reveal delay-4">
+            <button type="button" class="history-point" data-history-title="Slavonski Brod danas"
+              data-history-year="21. stoljeće"
+              data-history-image="../assets/slike/grad-1.jpg"
+              data-history-text="Suvremeni Slavonski Brod prostire se na površini od 54,45 četvornih kilometara kao središte Brodsko-posavske županije i najveći grad slavonske Posavine. Grad danas prepoznatljivo spaja svoju bogatu povijest i kulturni identitet – od monumentalne barokne Tvrđave Brod i jedinstvene Galerije Ružić, preko dugog gradskog Korza i šetališta uz Savu, sve do industrijske baštine tvornice „Đuro Đaković” te uspomene na velikane poput Ivane Brlić-Mažuranić i Dragutina Tadijanovića."
+              aria-label="Slavonski Brod danas, 21. stoljeće">
+              <span></span>
+            </button>
+            <div class="history-tooltip">
+              <img src="../assets/slike/grad-1.jpg"
+                alt="Slavonski Brod danas">
+              <div class="history-tooltip-body">
+                <h4>Slavonski Brod danas</h4>
+                <p class="history-tooltip-meta">21. stoljeće</p>
+                <p>Suvremeni Slavonski Brod najveći je grad slavonske Posavine koji uspješno spaja bogatu kulturnu
+                  baštinu, Tvrđavu Brod i industrijsku tradiciju.</p>
+                <button type="button" class="history-tooltip-link" data-history-title="Slavonski Brod danas"
+                  data-history-year="21. stoljeće"
+                  data-history-image="../assets/slike/grad-1.jpg"
+                  data-history-text="Suvremeni Slavonski Brod prostire se na površini od 54,45 četvornih kilometara kao središte Brodsko-posavske županije i najveći grad slavonske Posavine. Grad danas prepoznatljivo spaja svoju bogatu povijest i kulturni identitet – od monumentalne barokne Tvrđave Brod i jedinstvene Galerije Ružić, preko dugog gradskog Korza i šetališta uz Savu, sve do industrijske baštine tvornice „Đuro Đaković” te uspomene na velikane poput Ivane Brlić-Mažuranić i Dragutina Tadijanovića.">Saznaj
+                  više →</button>
+              </div>
+            </div>
+            <div class="history-point-label">
+              <h4>Slavonski Brod danas</h4>
+              <p>21. stoljeće</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="history-section industrial-section" aria-labelledby="industrial-heritage-title">
+      <div class="history-inner industrial-inner">
+        <h2 id="industrial-heritage-title">Industrijska baština</h2>
+
+        <img src="../assets/slike/lokomotiva-o-gradu.jpg" alt="Parna lokomitiva" class="industrial-image">
+
+        <p class="industrial-caption">Industrijski park predstavlja industrijsku baštinu Slavonskog Broda kroz vozila i
+          strojeve proizvedene u tvornici Đuro Đaković.</p>
+        <a class="btn btn-primary" href="industrijski-park.html">Industrijski park Đure Đakovića</a>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal fade" id="historyModal" tabindex="-1" role="dialog" aria-labelledby="historyModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+      <div class="modal-content about-modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="historyModalLabel">Povijesno razdoblje</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Zatvori">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body about-modal-body">
+          <img id="historyModalImage" class="img-fluid about-modal-image"
+            src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=80"
+            alt="Povijesna slika">
+          <div class="about-modal-copy">
+            <p class="about-modal-year" id="historyModalYear">13. stoljeće</p>
+            <p id="historyModalText">Opis povijesnog razdoblja.</p>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Zatvori</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const modalTitle = document.getElementById('historyModalLabel');
+    const modalYear = document.getElementById('historyModalYear');
+    const modalText = document.getElementById('historyModalText');
+    const modalImage = document.getElementById('historyModalImage');
+
+    document.querySelectorAll('.history-point, .history-tooltip-link').forEach(function (trigger) {
+      trigger.addEventListener('click', function () {
+        const title = this.dataset.historyTitle || 'Povijesno razdoblje';
+        const year = this.dataset.historyYear || '';
+        const text = this.dataset.historyText || '';
+        const image = this.dataset.historyImage || 'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=80';
+
+        modalTitle.textContent = title;
+        modalYear.textContent = year;
+        modalText.textContent = text;
+        modalImage.src = image;
+        modalImage.alt = title;
+
+        $('#historyModal').modal('show');
+      });
+    });
+
+    document.querySelector('.hero-scroll-indicator').addEventListener('click', function (event) {
+      event.preventDefault();
+      const scrollBehavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? 'auto'
+        : 'smooth';
+
+      document.getElementById('history').scrollIntoView({ behavior: scrollBehavior });
+    });
+
+    /* SCROLL REVEAL */
+    document.addEventListener('DOMContentLoaded', function () {
+      const revealElements = document.querySelectorAll('.about-page .history-reveal');
+
+      const observer = new IntersectionObserver(function (entries, observer) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.15,
+        rootMargin: '0px 0px -40px 0px'
+      });
+
+      revealElements.forEach(function (element) {
+        observer.observe(element);
+      });
+    });
+  </script>
+      <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-columns">
+
+        <div class="footer-column">
+          <h5>Kontakt</h5>
+          <ul>
+            <li>Slavonski Brod</li>
+            <li>Telefon: 099/782-790</li>
+            <li>Email: sbturizam@gmail.com</li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h5>Mediji</h5>
+          <div class="footer-icons">
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <i class="fa fa-instagram fa-lg" aria-hidden="true"></i>
+            </a>
+            <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+              <i class="fa fa-twitter fa-lg" aria-hidden="true"></i>
+            </a>
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+              <i class="fa fa-facebook-official fa-lg" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-column">
+          <h5>Korisni linkovi</h5>
+          <a class="nav-link" href="../index.html">Home</a>
+          <a class="nav-link" href="atrakcije.html">Atrakcije</a>
+          <a class="nav-link" href="tradicija.html">Tradicije</a>
+          <a class="nav-link" href="smjestaj.html">Smještaj</a>
+          <a class="nav-link" href="o-gradu-v2.html">O gradu</a>
+          <a class="nav-link" href="kontakt.html">Kontakt</a>
+        </div>
+
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 Grad Slavonski Brod. Sva prava pridržana.</p>
+    </div>
+  </footer>
+
+
+  <script src="../js/image-popup.js"></script>
+  <script src="../js/scroll-reveal.js"></script>
+</body>
+
+</html>

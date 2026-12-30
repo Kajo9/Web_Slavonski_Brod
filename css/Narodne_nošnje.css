@@ -117,7 +117,7 @@ nav.navbar {
       rgba(0, 0, 0, 0.34) 58%,
       rgba(0, 0, 0, 0.12) 100%
     ),
-    url("../slike/nošnja-2.jpeg") center 43% / cover no-repeat;
+    url("../assets/slike/nosnja-2.jpeg") center 43% / cover no-repeat;
 }
 
 .costume-hero-overlay {

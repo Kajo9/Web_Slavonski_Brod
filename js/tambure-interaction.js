@@ -16,7 +16,7 @@
       angle: -22,
       path: PEAR,
       wood: '#e09a45',
-      audio: '../audio/bisernica.mp3',
+      audio: '../assets/audio/bisernica.mp3',
       text: 'Najmanja u sastavu. Njezin vedar, visok zvuk najčešće vodi melodiju.',
       step: 0.17,
       notes: [[76], [76], [78], [79], [79], [78], [76], [74], [72], [74], [76], [76]]
@@ -29,7 +29,7 @@
       angle: -22,
       path: PEAR,
       wood: '#c9772f',
-      audio: '../audio/brac.mp3',
+      audio: '../assets/audio/brac.mp3',
       text: 'Veći od bisernice i toplijeg glasa. Svira melodiju i prati je drugim glasom.',
       step: 0.2,
       notes: [[64], [64], [66], [67], [67], [66], [64], [62], [60], [62], [64], [64]]
@@ -42,7 +42,7 @@
       angle: -22,
       path: WAIST,
       wood: '#b5622a',
-      audio: '../audio/bugarija.mp3',
+      audio: '../assets/audio/bugarija.mp3',
       text: 'Drži ritam i harmoniju cijelog sastava kratkim, čvrstim akordima.',
       step: 0.32,
       notes: [[], [55, 59, 62, 67], [], [55, 59, 62, 67], [], [57, 60, 64, 69], [], [57, 60, 64, 69], [], [55, 59, 62, 67]]
@@ -55,7 +55,7 @@
       angle: -32,
       path: WAIST,
       wood: '#8f4520',
-      audio: '../audio/celo.mp3',
+      audio: '../assets/audio/celo.mp3',
       text: 'Dubok i mekan zvuk koji popunjava sastav i odgovara melodiji.',
       step: 0.34,
       notes: [[48], [52], [55], [52], [50], [53], [57], [55], [48]]

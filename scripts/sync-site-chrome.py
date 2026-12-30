@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Uskladi navbar i footer sa Početna_v2 na svim HTML stranicama."""
+"""Uskladi navbar i footer sa index na svim HTML stranicama."""
 import re
 from pathlib import Path
 
@@ -12,8 +12,8 @@ SKIP_LINK = """  <a href="#main-content" class="skip-link">Skoči na glavni sadr
 NAVBAR_OSTALO = """  <!-- ==================== NAVBAR ==================== -->
   <nav class="navbar navbar-dark navbar-expand-lg" role="navigation" aria-label="Glavna navigacija">
     <div class="container">
-      <a class="navbar-brand" href="../Početna_v2.html">
-        <img src="../slike/grb_SB.png" alt="Grb Slavonski Brod"> Grad Slavonski Brod
+      <a class="navbar-brand" href="../index.html">
+        <img src="../assets/slike/grb-sb.png" alt="Grb Slavonski Brod"> Grad Slavonski Brod
       </a>
       <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
         aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
@@ -22,7 +22,7 @@ NAVBAR_OSTALO = """  <!-- ==================== NAVBAR ==================== -->
       <div class="collapse navbar-collapse" id="navbarNav">
         <ul class="navbar-nav ml-auto">
           <li class="nav-item">
-            <a class="nav-link" href="../Početna_v2.html">
+            <a class="nav-link" href="../index.html">
               <i class="fa fa-home" aria-hidden="true"></i> Home
             </a>
           </li>
@@ -33,16 +33,16 @@ NAVBAR_OSTALO = """  <!-- ==================== NAVBAR ==================== -->
               Atrakcije
             </button>
             <div class="dropdown-menu" aria-labelledby="dropdownAtrakcije">
-              <a class="dropdown-item" href="Atrakcije.html">Sve atrakcije</a>
+              <a class="dropdown-item" href="atrakcije.html">Sve atrakcije</a>
               <div class="dropdown-divider" style="border-top: 1px solid #ffc107;"></div>
-              <a class="dropdown-item" href="Tvrđava.html">Tvrđava Brod</a>
-              <a class="dropdown-item" href="Industrijski_park.html">Industrijski park</a>
-              <a class="dropdown-item" href="Kuca_Tambure.html">Kuća Tambure</a>
-              <a class="dropdown-item" href="Franjevački_samostan.html">Franjevački samostan</a>
-              <a class="dropdown-item" href="Kuca_Brlicevih.html">Kuća Brlićevih</a>
-              <a class="dropdown-item" href="Muzej.html">Muzej Brodskog Posavlja</a>
-              <a class="dropdown-item" href="Korzo.html">Korzo</a>
-              <a class="dropdown-item" href="Šetalište_pokraj_Save.html">Šetalište pokraj Save</a>
+              <a class="dropdown-item" href="tvrdava.html">Tvrđava Brod</a>
+              <a class="dropdown-item" href="industrijski-park.html">Industrijski park</a>
+              <a class="dropdown-item" href="kuca-tambure.html">Kuća Tambure</a>
+              <a class="dropdown-item" href="franjevacki-samostan.html">Franjevački samostan</a>
+              <a class="dropdown-item" href="kuca-brlicevih.html">Kuća Brlićevih</a>
+              <a class="dropdown-item" href="muzej.html">Muzej Brodskog Posavlja</a>
+              <a class="dropdown-item" href="korzo.html">Korzo</a>
+              <a class="dropdown-item" href="setaliste-pokraj-save.html">Šetalište pokraj Save</a>
             </div>
           </li>
           <li class="nav-item dropdown">
@@ -52,23 +52,23 @@ NAVBAR_OSTALO = """  <!-- ==================== NAVBAR ==================== -->
               Tradicije
             </button>
             <div class="dropdown-menu" aria-labelledby="dropdownTradicije">
-              <a class="dropdown-item" href="Tradicija.html">Sve tradicije</a>
+              <a class="dropdown-item" href="tradicija.html">Sve tradicije</a>
               <div class="dropdown-divider" style="border-top: 2px solid #ffc107;"></div>
-              <a class="dropdown-item" href="Tradicionalne_pjesme.html">Tradicionalne pjesme</a>
-              <a class="dropdown-item" href="Tradicionalna_kuhinja.html">Tradicionalna kuhinja</a>
-              <a class="dropdown-item" href="Slavonski_običaji.html">Slavonski običaji</a>
-              <a class="dropdown-item" href="Manifestacije.html">Manifestacije</a>
-              <a class="dropdown-item" href="Narodne_nošnje.html">Narodne nošnje</a>
+              <a class="dropdown-item" href="tradicionalne-pjesme.html">Tradicionalne pjesme</a>
+              <a class="dropdown-item" href="tradicionalna-kuhinja.html">Tradicionalna kuhinja</a>
+              <a class="dropdown-item" href="slavonski-obicaji.html">Slavonski običaji</a>
+              <a class="dropdown-item" href="manifestacije.html">Manifestacije</a>
+              <a class="dropdown-item" href="narodne-nosnje.html">Narodne nošnje</a>
             </div>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="O_gradu_v2.html">O gradu</a>
+            <a class="nav-link" href="o-gradu-v2.html">O gradu</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="Smještaj.html">Smještaj</a>
+            <a class="nav-link" href="smjestaj.html">Smještaj</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="Kontakt.html">Kontakt</a>
+            <a class="nav-link" href="kontakt.html">Kontakt</a>
           </li>
         </ul>
       </div>
@@ -107,12 +107,12 @@ FOOTER_OSTALO = """  <!-- ==================== FOOTER ==================== -->
 
         <div class="footer-column">
           <h5>Korisni linkovi</h5>
-          <a class="nav-link" href="../Početna_v2.html">Home</a>
-          <a class="nav-link" href="Atrakcije.html">Atrakcije</a>
-          <a class="nav-link" href="Tradicija.html">Tradicije</a>
-          <a class="nav-link" href="Smještaj.html">Smještaj</a>
-          <a class="nav-link" href="O_gradu_v2.html">O gradu</a>
-          <a class="nav-link" href="Kontakt.html">Kontakt</a>
+          <a class="nav-link" href="../index.html">Home</a>
+          <a class="nav-link" href="atrakcije.html">Atrakcije</a>
+          <a class="nav-link" href="tradicija.html">Tradicije</a>
+          <a class="nav-link" href="smjestaj.html">Smještaj</a>
+          <a class="nav-link" href="o-gradu-v2.html">O gradu</a>
+          <a class="nav-link" href="kontakt.html">Kontakt</a>
         </div>
 
       </div>
@@ -154,12 +154,12 @@ FOOTER_ROOT = """  <!-- ==================== FOOTER ==================== -->
 
         <div class="footer-column">
           <h5>Korisni linkovi</h5>
-          <a class="nav-link" href="Početna_v2.html">Home</a>
-          <a class="nav-link" href="./ostalo/Atrakcije.html">Atrakcije</a>
-          <a class="nav-link" href="./ostalo/Tradicija.html">Tradicije</a>
-          <a class="nav-link" href="./ostalo/Smještaj.html">Smještaj</a>
-          <a class="nav-link" href="./ostalo/O_gradu_v2.html">O gradu</a>
-          <a class="nav-link" href="./ostalo/Kontakt.html">Kontakt</a>
+          <a class="nav-link" href="index.html">Home</a>
+          <a class="nav-link" href="./stranice/atrakcije.html">Atrakcije</a>
+          <a class="nav-link" href="./stranice/tradicija.html">Tradicije</a>
+          <a class="nav-link" href="./stranice/smjestaj.html">Smještaj</a>
+          <a class="nav-link" href="./stranice/o-gradu-v2.html">O gradu</a>
+          <a class="nav-link" href="./stranice/kontakt.html">Kontakt</a>
         </div>
 
       </div>
@@ -232,10 +232,10 @@ def process_pocetna(path: Path) -> bool:
 
 def main() -> None:
     changed = []
-    for path in sorted((ROOT / "ostalo").glob("*.html")):
+    for path in sorted((ROOT / "stranice").glob("*.html")):
         if process_ostalo(path):
             changed.append(path.name)
-    pocetna = ROOT / "Početna_v2.html"
+    pocetna = ROOT / "index.html"
     if process_pocetna(pocetna):
         changed.append(pocetna.name)
     print("Updated:", ", ".join(changed) if changed else "(none)")

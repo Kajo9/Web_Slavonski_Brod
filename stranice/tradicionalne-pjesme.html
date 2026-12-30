@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head> 
+<meta charset="UTF-8"> 
+<meta http-equiv="X-UA-Compatible" content="IE=edge"> 
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.6.4/dist/jquery.slim.min.js"></script> 
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script> 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script> 
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"> 
+<link rel="stylesheet" href="../css/Tradicionalne_pjesme.css"> 
+<link rel="stylesheet" href="../css/scroll-reveal.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"> 
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> 
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"> 
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> 
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<title>Tradicionalne pjesme - Slavonski Brod</title>
+
+<link rel="stylesheet" href="../css/site-chrome.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+     <a href="#main-content" class="skip-link">Skoči na glavni sadržaj</a>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <nav class="navbar navbar-dark navbar-expand-lg" role="navigation" aria-label="Glavna navigacija">
+    <div class="container">
+      <a class="navbar-brand" href="../index.html">
+        <img src="../assets/slike/grb-sb.png" alt="Grb Slavonski Brod"> Grad Slavonski Brod
+      </a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="../index.html">
+              <i class="fa fa-home" aria-hidden="true"></i> Home
+            </a>
+          </li>
+          <li class="nav-item dropdown">
+            <button class="btn btn-outline-warning dropdown-toggle" type="button"
+              id="dropdownAtrakcije" data-toggle="dropdown"
+              aria-haspopup="true" aria-expanded="false">
+              Atrakcije
+            </button>
+            <div class="dropdown-menu" aria-labelledby="dropdownAtrakcije">
+              <a class="dropdown-item" href="atrakcije.html">Sve atrakcije</a>
+              <div class="dropdown-divider" style="border-top: 1px solid #ffc107;"></div>
+              <a class="dropdown-item" href="tvrdava.html">Tvrđava Brod</a>
+              <a class="dropdown-item" href="industrijski-park.html">Industrijski park</a>
+              <a class="dropdown-item" href="kuca-tambure.html">Kuća Tambure</a>
+              <a class="dropdown-item" href="franjevacki-samostan.html">Franjevački samostan</a>
+              <a class="dropdown-item" href="kuca-brlicevih.html">Kuća Brlićevih</a>
+              <a class="dropdown-item" href="muzej.html">Muzej Brodskog Posavlja</a>
+              <a class="dropdown-item" href="korzo.html">Korzo</a>
+              <a class="dropdown-item" href="setaliste-pokraj-save.html">Šetalište pokraj Save</a>
+            </div>
+          </li>
+          <li class="nav-item dropdown">
+            <button class="btn btn-outline-warning dropdown-toggle" type="button"
+              id="dropdownTradicije" data-toggle="dropdown"
+              aria-haspopup="true" aria-expanded="false">
+              Tradicije
+            </button>
+            <div class="dropdown-menu" aria-labelledby="dropdownTradicije">
+              <a class="dropdown-item" href="tradicija.html">Sve tradicije</a>
+              <div class="dropdown-divider" style="border-top: 2px solid #ffc107;"></div>
+              <a class="dropdown-item" href="tradicionalne-pjesme.html">Tradicionalne pjesme</a>
+              <a class="dropdown-item" href="tradicionalna-kuhinja.html">Tradicionalna kuhinja</a>
+              <a class="dropdown-item" href="slavonski-obicaji.html">Slavonski običaji</a>
+              <a class="dropdown-item" href="manifestacije.html">Manifestacije</a>
+              <a class="dropdown-item" href="narodne-nosnje.html">Narodne nošnje</a>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="o-gradu-v2.html">O gradu</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="smjestaj.html">Smještaj</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="kontakt.html">Kontakt</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+
+<!-- HERO -->
+<main class="music-page" id="main-content">
+  <section class="music-hero" aria-labelledby="music-hero-title">
+    <img src="../assets/slike/pjesme-1.jpg" alt="Tamburaški sastav izvodi slavonsku pjesmu">
+    <div class="music-hero-overlay">
+      <div class="music-hero-content">
+        <span class="music-kicker">GLAZBENA BAŠTINA</span>
+        <h1 id="music-hero-title">Tradicionalne pjesme</h1>
+        <p>Glazbena baština Slavonije i istočne Hrvatske</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="music-section music-intro" aria-labelledby="song-intro-title">
+    <div class="music-section-heading">
+      <span class="music-section-dash" aria-hidden="true"></span>
+      <h2 id="song-intro-title">Tradicionalna pjesma u Slavoniji i istočnoj Hrvatskoj</h2>
+    </div>
+    <div class="music-intro-copy">
+      <p>Slavonija i istočna Hrvatska imaju bogatu tradiciju vokalne i tamburaške glazbe. Ovaj regionalni pregled ne predstavlja sve pjesme kao posebnost samoga Slavonskog Broda.</p>
+      <p>Slavonske pjesme govore o ljubavi, radu, veselju i druženju, a izvode se uz tradicionalne instrumente poput tambure.</p>
+      <p>Ova glazba predstavlja važan dio identiteta Slavonije i nezaobilazan je dio kulturne baštine.</p>
+    </div>
+  </section>
+
+<div class="slavonska-cipka-divider" aria-hidden="true"></div>
+  <section class="becarac-section" aria-labelledby="becarac-title">
+    <div class="becarac-inner">
+      <div class="becarac-mark" aria-hidden="true">♫</div>
+      <div>
+        <div class="music-section-heading">
+          <span class="music-section-dash" aria-hidden="true"></span>
+          <h2 id="becarac-title">Bećarac</h2>
+        </div>
+        <p>Bećarac je tradicijsko pjevanje i sviranje iz istočne Hrvatske. Upisan je 2011. godine na UNESCO-ov Reprezentativni popis nematerijalne kulturne baštine čovječanstva.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="slavonska-cipka-divider" aria-hidden="true"></div>
+  <section class="music-section kolo-section" aria-labelledby="kolo-title">
+    <div class="music-section-heading">
+      <span class="music-section-dash" aria-hidden="true"></span>
+      <h2 id="kolo-title">Kolo – slavonsko kolo</h2>
+    </div>
+    <p class="kolo-intro">Kolo je tradicionalni slavonski ples u kojem ljudi plešu u krugu, držeći se za ruke.</p>
+    <figure class="kolo-figure">
+      <img src="../assets/slike/kolo.jpg" alt="Sudionici u narodnim nošnjama plešu slavonsko kolo">
+      <figcaption>Ovdje je prikazan stilizirani prikaz sudionika koji kruže oko središta.</figcaption>
+    </figure>
+  </section>
+</div>
+
+
+<div class="slavonska-cipka-divider" aria-hidden="true"></div>
+  <section class="music-section instruments-section" aria-labelledby="instruments-title">
+    <div class="music-section-heading">
+      <span class="music-section-dash" aria-hidden="true"></span>
+      <h2 id="instruments-title">Tambura i tradicionalna pjesma</h2>
+    </div>
+    <p class="instruments-intro">Tamburaški instrumenti i pjesme dio su šire glazbene tradicije Slavonije. Prikazani instrumenti i zvučni zapisi ovdje služe kao primjeri te regionalne baštine.</p>
+
+    <div class="instrument-grid">
+      <article class="instrument-card">
+        <img src="../assets/slike/instrument-2.jpg" alt="Bisernica, tamburaški instrument">
+        <div class="instrument-card-body">
+          <h3>Bisernica</h3>
+        </div>
+      </article>
+      <article class="instrument-card">
+        <img src="../assets/slike/instrument-3.jpg" alt="Brač, tamburaški instrument">
+        <div class="instrument-card-body">
+          <h3>Brač</h3>
+        </div>
+      </article>
+      <article class="instrument-card">
+        <img src="../assets/slike/instrument-4.jpg" alt="Bugarija, tamburaški instrument">
+        <div class="instrument-card-body">
+          <h3>Bugarija</h3>
+        </div>
+      </article>
+    </div>
+  </section>
+</div>
+
+<div class="slavonska-cipka-divider" aria-hidden="true"></div>
+
+<section class="music-section examples-section" aria-labelledby="examples-title">
+    <div class="music-section-heading">
+      <span class="music-section-dash" aria-hidden="true"></span>
+      <h2 id="examples-title">Primjeri bećarca</h2>
+    </div>
+    <div class="audio-grid">
+      <article class="audio-card">
+        <h3>Šokački bećarac</h3>
+        <audio controls preload="none" aria-label="Poslušajte Šokački bećarac">
+          <source src="../assets/audio/sokacki-becarac-za-dusu.mp3" type="assets/audio/mpeg">
+          Vaš preglednik ne podržava audio element.
+        </audio>
+      </article>
+      <article class="audio-card">
+        <h3>Slavonski dukati</h3>
+        <audio controls preload="none" aria-label="Poslušajte Slavonske dukate">
+          <source src="../assets/audio/slavonski-dukati-becarac.mp3" type="assets/audio/mpeg">
+          Vaš preglednik ne podržava audio element.
+        </audio>
+      </article>
+      <article class="audio-card">
+        <h3>Slavonske Lole</h3>
+        <audio controls preload="none" aria-label="Poslušajte Slavonske Lole">
+          <source src="../assets/audio/slavonske-lole-becarac.mp3" type="assets/audio/mpeg">
+          Vaš preglednik ne podržava audio element.
+        </audio>
+      </article>
+    </div>
+  </section>
+</div>
+</main>
+
+      <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-columns">
+
+        <div class="footer-column">
+          <h5>Kontakt</h5>
+          <ul>
+            <li>Slavonski Brod</li>
+            <li>Telefon: 099/782-790</li>
+            <li>Email: sbturizam@gmail.com</li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h5>Mediji</h5>
+          <div class="footer-icons">
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <i class="fa fa-instagram fa-lg" aria-hidden="true"></i>
+            </a>
+            <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+              <i class="fa fa-twitter fa-lg" aria-hidden="true"></i>
+            </a>
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+              <i class="fa fa-facebook-official fa-lg" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-column">
+          <h5>Korisni linkovi</h5>
+          <a class="nav-link" href="../index.html">Home</a>
+          <a class="nav-link" href="atrakcije.html">Atrakcije</a>
+          <a class="nav-link" href="tradicija.html">Tradicije</a>
+          <a class="nav-link" href="smjestaj.html">Smještaj</a>
+          <a class="nav-link" href="o-gradu-v2.html">O gradu</a>
+          <a class="nav-link" href="kontakt.html">Kontakt</a>
+        </div>
+
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 Grad Slavonski Brod. Sva prava pridržana.</p>
+    </div>
+  </footer>
+
+
+
+
+  <script src="../js/scroll-reveal.js"></script>
+</body>
+</html>
