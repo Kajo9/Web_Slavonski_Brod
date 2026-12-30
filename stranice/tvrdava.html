@@ -24,12 +24,12 @@
   <title>Slavonski Brod</title>
   <link rel="stylesheet" href="../css/site-chrome.css">
 </head>
-<body>
-     <a href="#main-content" class="skip-link">Skoči na glavni sadržaj</a>
+<body class="tvrđava-page site-page">
+  <a href="#main-content" class="skip-link">Skoči na glavni sadržaj</a>
 
   <!-- ==================== NAVBAR ==================== -->
   <nav class="navbar navbar-dark navbar-expand-lg" role="navigation" aria-label="Glavna navigacija">
-    <div class="container">
+    <div class="container site-container">
       <a class="navbar-brand" href="../index.html">
         <img src="../assets/slike/grb-sb.png" alt="Grb Slavonski Brod"> Grad Slavonski Brod
       </a>
@@ -92,6 +92,8 @@
       </div>
     </div>
   </nav>
+
+
 
 
   <main class="attraction-page" id="main-content">
@@ -199,20 +201,47 @@
         $('#galleryCarousel').carousel(idx);
       });
     });
+
   })();
 </script>
 
     <section class="content-section attraction-section">
       <h2>Video</h2>
       <div class="attraction-video">
-        <iframe src="https://www.youtube.com/embed/Pn9wIJXUb5s" title="Video o Tvrđavi Brod" allowfullscreen></iframe>
+        <button type="button" class="site-video-poster" aria-label="Pokreni video o Tvrđavi Brod" data-video-url="https://www.youtube.com/embed/Pn9wIJXUb5s?autoplay=1">
+          <img src="../assets/slike/tvrdava-2.jpg" alt="" loading="lazy">
+          <span class="site-video-play" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+              <path d="M8 5.5v13l10-6.5z" fill="currentColor"></path>
+            </svg>
+          </span>
+        </button>
       </div>
     </section>
   </main>
+
+<script>
+  (function(){
+    var videoPoster = document.querySelector('.site-video-poster');
+    var videoContainer = document.querySelector('.attraction-video');
+
+    if (videoPoster && videoContainer) {
+      videoPoster.addEventListener('click', function () {
+        var iframe = document.createElement('iframe');
+        iframe.src = videoPoster.getAttribute('data-video-url');
+        iframe.title = 'Video o Tvrđavi Brod';
+        iframe.setAttribute('allowfullscreen', '');
+        iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+        videoPoster.remove();
+        videoContainer.appendChild(iframe);
+      });
+    }
+  })();
+</script>
       
-      <!-- ==================== FOOTER ==================== -->
+          <!-- ==================== FOOTER ==================== -->
   <footer class="footer">
-    <div class="container">
+    <div class="container site-container">
       <div class="footer-columns">
 
         <div class="footer-column">
@@ -252,13 +281,16 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <p>&copy; 2024 Grad Slavonski Brod. Sva prava pridržana.</p>
+      <p>&copy; <span data-current-year></span> Grad Slavonski Brod. Sva prava pridržana.</p>
     </div>
   </footer>
 
 
 
+
+
 <script src="../js/scroll-reveal.js"></script>
 <script src="../js/image-popup.js"></script>
+  <script src="../js/site-chrome.js"></script>
 </body>
 </html>
